@@ -3,326 +3,552 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Rajeev Reddy Kinkiri — ML Engineer & AI Voice Security</title>
+  <title>Rajeev Reddy Kinkiri — ML Engineer & Voice Security</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #08090d;
-      --surface: #11131b;
-      --surface-hover: #171a25;
-      --border: rgba(255, 255, 255, 0.08);
-      --red: #e50914;
-      --text: #f8fafc;
-      --muted: #9ca3af;
+      --bg: #0b0c10;
+      --surface: #12141b;
+      --surface-2: #171a23;
+      --border: rgba(255, 255, 255, 0.09);
+      --border-strong: rgba(255, 255, 255, 0.18);
+      --text: #f3f2ed;
+      --muted: #8e95a5;
+      --accent: #ff4d29;
+      --emerald: #2dd4bf;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { scroll-behavior: smooth; }
 
     body {
-      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.65;
+      line-height: 1.6;
       overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
     }
 
-    .container { width: min(1060px, 90%); margin: 0 auto; }
+    /* Subtle tactile film-grain texture for an editorial, non-synthetic feel */
+    .grain {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 999;
+      opacity: 0.032;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    }
 
-    /* Navbar */
+    .mono { font-family: 'JetBrains Mono', monospace; }
+    .serif { font-family: 'Instrument Serif', Georgia, serif; }
+
+    .container { width: min(1140px, 90%); margin: 0 auto; }
+
+    /* =========================================
+       HEADER WITH LIVE IST CLOCK
+       ========================================= */
     header {
       position: sticky;
       top: 0;
       z-index: 100;
-      background: rgba(8, 9, 13, 0.85);
-      backdrop-filter: blur(14px);
+      background: rgba(11, 12, 16, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
       border-bottom: 1px solid var(--border);
     }
 
     .nav {
-      height: 68px;
+      height: 66px;
       display: flex;
       align-items: center;
       justify-content: space-between;
+      gap: 20px;
     }
 
     .brand {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.75rem;
-      letter-spacing: 2px;
-      color: var(--red);
+      display: flex;
+      align-items: center;
+      gap: 10px;
       text-decoration: none;
+      color: var(--text);
+      font-weight: 700;
+      font-size: 0.95rem;
+      letter-spacing: -0.2px;
+    }
+    .brand-mark {
+      width: 10px;
+      height: 10px;
+      border-radius: 2px;
+      background: var(--accent);
+      display: inline-block;
     }
 
-    .nav-links {
+    .nav-center {
       display: flex;
       align-items: center;
       gap: 28px;
       list-style: none;
     }
-    .nav-links a {
+    .nav-center a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.92rem;
+      font-size: 0.86rem;
       font-weight: 500;
       transition: color 0.2s;
     }
-    .nav-links a:hover { color: #fff; }
+    .nav-center a span {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--accent);
+      margin-right: 5px;
+    }
+    .nav-center a:hover { color: var(--text); }
+
+    .live-clock {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.76rem;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .pulse-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--emerald);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
 
     .menu-toggle {
       display: none;
       background: transparent;
       border: 1px solid var(--border);
-      color: #fff;
-      width: 38px;
-      height: 38px;
+      color: var(--text);
+      width: 36px;
+      height: 36px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 1.1rem;
     }
 
-    /* Hero */
+    /* =========================================
+       HERO — ARCHITECTURAL EDITORIAL GRID
+       ========================================= */
     .hero {
-      padding: 72px 0 64px;
+      padding: 68px 0 72px;
       display: grid;
       grid-template-columns: 1.25fr 0.85fr;
+      gap: 60px;
       align-items: center;
-      gap: 56px;
     }
 
-    .eyebrow {
-      font-size: 0.82rem;
-      font-weight: 600;
-      letter-spacing: 2px;
+    .hero-kicker {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--muted);
+      letter-spacing: 0.8px;
       text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 12px;
+      margin-bottom: 18px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .hero-kicker::before {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--accent);
     }
 
     .hero h1 {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(2.8rem, 6vw, 4.5rem);
-      line-height: 0.96;
-      letter-spacing: 1.5px;
-      margin-bottom: 12px;
+      font-size: clamp(2.5rem, 5.2vw, 4.1rem);
+      font-weight: 700;
+      letter-spacing: -1.6px;
+      line-height: 1.05;
+      margin-bottom: 22px;
+    }
+    .hero h1 .serif-accent {
+      font-family: 'Instrument Serif', Georgia, serif;
+      font-style: italic;
+      font-weight: 400;
+      color: var(--accent);
+      letter-spacing: 0;
     }
 
-    .hero-role {
-      font-size: 1.08rem;
-      font-weight: 600;
-      color: #e2e8f0;
-      margin-bottom: 16px;
-    }
-
-    .hero p {
+    .hero-summary {
       color: var(--muted);
-      max-width: 540px;
-      font-size: 0.98rem;
-      margin-bottom: 28px;
+      font-size: 1.04rem;
+      max-width: 560px;
+      margin-bottom: 30px;
     }
 
-    .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
 
     .btn {
-      padding: 12px 24px;
-      border-radius: 8px;
+      padding: 12px 22px;
+      border-radius: 9px;
+      font-size: 0.9rem;
       font-weight: 600;
-      font-size: 0.92rem;
       text-decoration: none;
       cursor: pointer;
-      border: none;
-      transition: transform 0.2s, opacity 0.2s, border-color 0.2s;
+      border: 1px solid transparent;
+      transition: transform 0.2s, background 0.2s, border-color 0.2s;
       display: inline-flex;
       align-items: center;
       gap: 8px;
     }
-    .btn-primary { background: var(--red); color: #fff; }
-    .btn-primary:hover { opacity: 0.9; transform: translateY(-2px); }
-    .btn-outline {
+    .btn-primary {
+      background: var(--text);
+      color: #0b0c10;
+    }
+    .btn-primary:hover { transform: translateY(-2px); background: #fff; }
+
+    .btn-ghost {
       background: var(--surface);
-      border: 1px solid var(--border);
-      color: #fff;
+      border-color: var(--border);
+      color: var(--text);
     }
-    .btn-outline:hover { border-color: rgba(255, 255, 255, 0.3); transform: translateY(-2px); }
+    .btn-ghost:hover { border-color: var(--border-strong); transform: translateY(-2px); }
 
-    /* Clean Portrait with Attractive Loading */
-    .photo-wrap { display: flex; justify-content: center; }
+    .hero-metrics {
+      display: grid;
+      grid-template-columns: repeat(3, auto);
+      gap: 32px;
+      justify-content: start;
+      padding-top: 24px;
+      border-top: 1px solid var(--border);
+    }
+    .metric-val {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 1.25rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+    .metric-lbl {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-top: 2px;
+    }
 
-    .photo-frame {
+    /* =========================================
+       NATURAL STUDIO PORTRAIT + CURTAIN REVEAL
+       ========================================= */
+    .portrait-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .viewfinder {
       position: relative;
-      width: min(320px, 100%);
-      aspect-ratio: 4 / 5;
-      border-radius: 20px;
-      padding: 3px;
-      background: linear-gradient(145deg, var(--red), rgba(229, 9, 20, 0.2), rgba(255, 255, 255, 0.12));
-      box-shadow: 0 24px 60px rgba(229, 9, 20, 0.18);
-      overflow: hidden;
+      width: min(350px, 100%);
+      padding: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      border-radius: 14px;
+      transition: transform 0.2s ease-out, border-color 0.25s;
     }
+    .viewfinder:hover { border-color: var(--border-strong); }
 
-    .photo-inner {
+    /* Subtle Studio Corner Marks */
+    .vf-corner {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-color: var(--accent);
+      border-style: solid;
+      pointer-events: none;
+      z-index: 4;
+    }
+    .vf-tl { top: -1px; left: -1px; border-width: 2px 0 0 2px; border-top-left-radius: 4px; }
+    .vf-tr { top: -1px; right: -1px; border-width: 2px 2px 0 0; border-top-right-radius: 4px; }
+    .vf-bl { bottom: -1px; left: -1px; border-width: 0 0 2px 2px; border-bottom-left-radius: 4px; }
+    .vf-br { bottom: -1px; right: -1px; border-width: 0 2px 2px 0; border-bottom-right-radius: 4px; }
+
+    .portrait-box {
       position: relative;
       width: 100%;
-      height: 100%;
-      border-radius: 17px;
+      aspect-ratio: 4 / 5;
+      border-radius: 8px;
       overflow: hidden;
-      background: var(--surface);
+      background: #141720;
     }
 
-    .photo-loader {
+    .photo-curtain {
       position: absolute;
       inset: 0;
       z-index: 3;
-      background: #10121a;
+      background: linear-gradient(180deg, #161822, #0e1017);
       display: flex;
       align-items: center;
       justify-content: center;
-      transition: opacity 0.6s ease, visibility 0.6s ease;
+      transform-origin: top;
+      transition: transform 0.9s cubic-bezier(0.77, 0, 0.175, 1), opacity 0.5s ease 0.45s;
     }
-    .photo-loader::after {
-      content: "";
-      position: absolute;
-      inset: 0;
-      background: linear-gradient(110deg, transparent 25%, rgba(229, 9, 20, 0.18) 48%, rgba(255, 255, 255, 0.1) 52%, transparent 75%);
-      transform: translateX(-100%);
-      animation: shimmer 1.25s infinite;
+    .photo-curtain.revealed {
+      transform: scaleY(0);
+      opacity: 0;
+      pointer-events: none;
     }
-    @keyframes shimmer { 100% { transform: translateX(100%); } }
-    .photo-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
+    .curtain-bar {
+      width: 110px;
+      height: 2px;
+      background: rgba(255, 255, 255, 0.12);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+    .curtain-fill {
+      width: 45%;
+      height: 100%;
+      background: var(--accent);
+      animation: slideLoad 1s infinite ease-in-out;
+    }
+    @keyframes slideLoad {
+      0% { transform: translateX(-100%); }
+      100% { transform: translateX(250%); }
+    }
 
-    .spinner {
-      width: 38px;
-      height: 38px;
-      border-radius: 50%;
-      border: 3px solid rgba(255, 255, 255, 0.1);
-      border-top-color: var(--red);
-      animation: spin 0.85s linear infinite;
-    }
-    @keyframes spin { to { transform: rotate(360deg); } }
-
-    .photo-inner img {
+    .portrait-box img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       display: block;
-      opacity: 0;
-      filter: blur(14px);
+      filter: blur(12px) contrast(1.03);
       transform: scale(1.06);
-      transition: opacity 0.85s ease, filter 0.9s ease, transform 0.9s ease;
+      transition: filter 1s ease 0.15s, transform 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s;
     }
-    .photo-inner img.loaded {
-      opacity: 1;
-      filter: blur(0);
+    .portrait-box img.loaded {
+      filter: blur(0) contrast(1.03);
       transform: scale(1);
     }
-    .photo-frame:hover .photo-inner img.loaded { transform: scale(1.03); }
+    .viewfinder:hover .portrait-box img.loaded {
+      transform: scale(1.025);
+    }
 
     .photo-fallback {
       display: none;
       width: 100%;
       height: 100%;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 10px;
+      font-family: 'JetBrains Mono', monospace;
       color: var(--muted);
-      text-align: center;
-      padding: 20px;
-    }
-    .fallback-rr {
-      width: 72px;
-      height: 72px;
-      border-radius: 50%;
-      background: var(--red);
-      color: #fff;
-      display: grid;
-      place-items: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2rem;
     }
 
-    /* Sections */
+    .portrait-caption {
+      width: min(350px, 100%);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      color: var(--muted);
+    }
+
+    /* =========================================
+       SECTION HEADERS
+       ========================================= */
     section {
-      padding: 64px 0;
+      padding: 76px 0;
       border-top: 1px solid var(--border);
     }
 
-    .sec-title {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.1rem;
-      letter-spacing: 1.5px;
+    .sec-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      margin-bottom: 34px;
+      flex-wrap: wrap;
+    }
+    .sec-num {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.78rem;
+      color: var(--accent);
+      display: block;
       margin-bottom: 6px;
     }
-    .sec-title span { color: var(--red); }
-    .sec-sub {
+    .sec-head h2 {
+      font-size: clamp(1.75rem, 3vw, 2.3rem);
+      font-weight: 700;
+      letter-spacing: -0.8px;
+    }
+    .sec-head p {
       color: var(--muted);
-      font-size: 0.95rem;
-      margin-bottom: 30px;
+      font-size: 0.94rem;
+      max-width: 460px;
     }
 
-    /* Clean 2x2 Projects Grid */
-    .projects-grid {
+    /* =========================================
+       01. FEATURED WORK + INTERACTIVE VOXMIND LAB
+       ========================================= */
+    .bento-grid {
       display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 20px;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
     }
 
-    .card {
+    .bento-card {
+      position: relative;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
+      border-radius: 14px;
       padding: 26px;
-      transition: transform 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+      transition: border-color 0.25s, transform 0.25s;
+      overflow: hidden;
+    }
+    .bento-card::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.3s;
+      background: radial-gradient(450px circle at var(--mx, 50%) var(--my, 50%), rgba(255, 77, 41, 0.08), transparent 45%);
+    }
+    .bento-card:hover::before { opacity: 1; }
+    .bento-card:hover { border-color: var(--border-strong); transform: translateY(-3px); }
+
+    /* Flagship VoxMind Card spans all 3 columns */
+    .voxmind-card {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      gap: 32px;
+      align-items: center;
+      padding: 30px;
     }
 
-    .project-card {
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .project-card:hover {
-      transform: translateY(-4px);
-      background: var(--surface-hover);
-      border-color: rgba(229, 9, 20, 0.45);
-    }
-
-    .proj-label {
-      font-size: 0.74rem;
-      font-weight: 700;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      color: var(--red);
-      margin-bottom: 6px;
-    }
-    .project-card h3 { font-size: 1.18rem; margin-bottom: 8px; }
-    .project-card p { color: var(--muted); font-size: 0.92rem; }
-
-    .tags { display: flex; flex-wrap: wrap; gap: 8px; }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 16px; }
     .tag {
-      font-size: 0.76rem;
-      font-weight: 500;
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
       padding: 4px 10px;
       border-radius: 6px;
-      background: rgba(255, 255, 255, 0.05);
+      background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
       color: #cbd5e1;
     }
 
-    /* Skills & Background Two-Column */
-    .split-grid {
+    /* Interactive Audio Signal Lab */
+    .signal-lab {
+      background: #0a0b0f;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+    .lab-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .lab-title {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .mode-switch {
+      display: inline-flex;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 3px;
+      gap: 4px;
+    }
+    .mode-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.72rem;
+      padding: 5px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+    .mode-btn.active-human { background: rgba(45, 212, 191, 0.16); color: var(--emerald); }
+    .mode-btn.active-clone { background: rgba(255, 77, 41, 0.2); color: var(--accent); }
+
+    #signalCanvas {
+      width: 100%;
+      height: 150px;
+      display: block;
+      border-radius: 8px;
+      background: rgba(255, 255, 255, 0.015);
+    }
+
+    .lab-readout {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--border);
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+    }
+
+    .proj-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 18px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      background: transparent;
+      border: none;
+      cursor: pointer;
+      padding: 0;
+    }
+    .proj-link:hover { color: var(--accent); }
+
+    /* =========================================
+       02. CAPABILITIES & BACKGROUND
+       ========================================= */
+    .exp-layout {
       display: grid;
-      grid-template-columns: 1fr 1.1fr;
-      gap: 24px;
+      grid-template-columns: 0.9fr 1.1fr;
+      gap: 28px;
       align-items: start;
     }
 
-    .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
-    .tab-btn {
+    .stack-group { margin-bottom: 20px; }
+    .stack-group:last-child { margin-bottom: 0; }
+    .stack-label {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.74rem;
+      color: var(--accent);
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .exp-tabs {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+    .exp-tab {
       padding: 7px 14px;
-      border-radius: 999px;
+      border-radius: 8px;
       border: 1px solid var(--border);
       background: transparent;
       color: var(--muted);
@@ -331,63 +557,91 @@
       cursor: pointer;
       transition: all 0.2s;
     }
-    .tab-btn.active, .tab-btn:hover {
-      background: var(--red);
-      border-color: var(--red);
-      color: #fff;
+    .exp-tab.active, .exp-tab:hover {
+      background: var(--surface-2);
+      color: var(--text);
+      border-color: var(--border-strong);
     }
 
-    .skills-list { display: flex; flex-wrap: wrap; gap: 9px; }
-    .skill-item {
-      padding: 8px 13px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.04);
+    .exp-panel { display: none; }
+    .exp-panel.active { display: grid; gap: 14px; animation: fadeUp 0.25s ease; }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: translateY(0); } }
+
+    .row-item {
+      padding: 16px 18px;
+      border-radius: 10px;
+      background: rgba(255, 255, 255, 0.025);
       border: 1px solid var(--border);
-      font-size: 0.88rem;
-      color: #e2e8f0;
     }
-
-    .timeline { display: grid; gap: 18px; }
-    .tl-item h4 { font-size: 1rem; margin-bottom: 4px; }
-    .tl-meta { font-size: 0.8rem; color: var(--red); font-weight: 600; margin-bottom: 6px; }
-    .tl-item p { color: var(--muted); font-size: 0.9rem; }
-
-    /* Contact */
-    .contact-bar {
+    .row-top {
       display: flex;
+      justify-content: space-between;
+      gap: 12px;
       flex-wrap: wrap;
-      gap: 14px;
+      margin-bottom: 4px;
     }
-    .contact-pill {
-      padding: 12px 18px;
+    .row-top strong { font-size: 0.95rem; }
+    .row-top span { font-family: 'JetBrains Mono', monospace; font-size: 0.74rem; color: var(--muted); }
+    .row-item p { font-size: 0.87rem; color: var(--muted); }
+
+    /* =========================================
+       03. CONTACT & FOOTER
+       ========================================= */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+    .contact-links {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+    .c-link {
+      padding: 14px 16px;
       border-radius: 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      color: #fff;
+      color: var(--text);
       text-decoration: none;
-      font-size: 0.92rem;
-      font-weight: 500;
+      font-size: 0.88rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       transition: border-color 0.2s, transform 0.2s;
     }
-    .contact-pill:hover { border-color: var(--red); transform: translateY(-2px); }
+    .c-link:hover { border-color: var(--accent); transform: translateY(-2px); }
+    .c-link small { display: block; font-family: 'JetBrains Mono', monospace; font-size: 0.7rem; color: var(--muted); }
 
-    /* Project Modal */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 28px 0;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      color: var(--muted);
+      font-size: 0.82rem;
+    }
+
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
-      z-index: 200;
+      z-index: 300;
       background: rgba(0, 0, 0, 0.78);
-      backdrop-filter: blur(6px);
+      backdrop-filter: blur(8px);
       display: none;
       place-items: center;
       padding: 20px;
     }
     .modal-backdrop.open { display: grid; }
     .modal-box {
-      width: min(580px, 100%);
+      width: min(600px, 100%);
       background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: 18px;
+      border: 1px solid var(--border-strong);
+      border-radius: 16px;
       padding: 28px;
       position: relative;
     }
@@ -397,247 +651,378 @@
       right: 16px;
       width: 34px;
       height: 34px;
-      border-radius: 50%;
+      border-radius: 8px;
       border: 1px solid var(--border);
-      background: rgba(255, 255, 255, 0.06);
-      color: #fff;
+      background: transparent;
+      color: var(--text);
       cursor: pointer;
     }
-    .modal-list {
-      list-style: none;
-      display: grid;
-      gap: 10px;
-      margin: 16px 0 0;
-      color: var(--muted);
-      font-size: 0.92rem;
-    }
+    .modal-list { list-style: none; display: grid; gap: 10px; margin-top: 16px; color: var(--muted); font-size: 0.92rem; }
     .modal-list li { padding-left: 16px; position: relative; }
-    .modal-list li::before { content: "•"; position: absolute; left: 0; color: var(--red); font-weight: 700; }
+    .modal-list li::before { content: "→"; position: absolute; left: 0; color: var(--accent); }
 
-    footer {
-      border-top: 1px solid var(--border);
-      padding: 28px 0;
-      text-align: center;
-      color: var(--muted);
-      font-size: 0.85rem;
-    }
-
-    @media (max-width: 820px) {
-      .hero, .projects-grid, .split-grid { grid-template-columns: 1fr; }
-      .hero { padding: 48px 0; gap: 36px; }
-      .photo-wrap { order: -1; }
-      .nav-links {
+    @media (max-width: 900px) {
+      .hero, .voxmind-card, .exp-layout, .contact-grid { grid-template-columns: 1fr; }
+      .bento-grid { grid-template-columns: 1fr; }
+      .portrait-col { order: -1; }
+      .live-clock { display: none; }
+      .nav-center {
         position: fixed;
-        top: 68px;
+        top: 66px;
         left: 0;
         right: 0;
         background: var(--bg);
         border-bottom: 1px solid var(--border);
         flex-direction: column;
         padding: 22px;
-        gap: 18px;
+        gap: 16px;
         display: none;
       }
-      .nav-links.open { display: flex; }
+      .nav-center.open { display: flex; }
       .menu-toggle { display: grid; place-items: center; }
+      .contact-links { grid-template-columns: 1fr; }
     }
   </style>
 </head>
 <body>
+  <div class="grain"></div>
 
   <header>
     <div class="container nav">
-      <a href="#" class="brand">RAJEEV</a>
-      <ul class="nav-links" id="navLinks">
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills & Background</a></li>
-        <li><a href="#contact">Contact</a></li>
+      <a href="#" class="brand"><span class="brand-mark"></span> Rajeev Reddy</a>
+      <ul class="nav-center" id="navLinks">
+        <li><a href="#work"><span>01.</span>Work</a></li>
+        <li><a href="#background"><span>02.</span>Background</a></li>
+        <li><a href="#contact"><span>03.</span>Contact</a></li>
       </ul>
-      <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      <div style="display:flex; align-items:center; gap:12px;">
+        <div class="live-clock"><span class="pulse-dot"></span><span id="istTime">KADAPA, IN</span></div>
+        <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
+      </div>
     </div>
   </header>
 
   <main class="container">
-    <!-- Hero -->
+    <!-- HERO -->
     <section class="hero" style="border-top: none;">
       <div>
-        <div class="eyebrow">B.Tech CSE (AI & ML) • Kadapa, India</div>
-        <h1>RAJEEV REDDY KINKIRI</h1>
-        <div class="hero-role">Aspiring Machine Learning Engineer • AI & Voice Security</div>
-        <p>
-          Third-year B.Tech AI & ML student (CGPA 8.9) at K.S.R.M. College of Engineering.
-          Building real-time deep learning and audio signal pipelines through <strong>VoxMind</strong>,
-          serving as Chapter Representative of CSI KSRMCE, and completing seven industry job simulations.
+        <div class="hero-kicker">B.Tech CSE (AI & ML) • KSRMCE</div>
+        <h1>
+          Engineering <span class="serif-accent">intelligent</span><br>
+          voice &amp; ML systems.
+        </h1>
+        <p class="hero-summary">
+          I'm <strong>Rajeev Reddy Kinkiri</strong>, a third-year AI &amp; ML student building real-time
+          deep learning and audio security pipelines like <strong>VoxMind</strong>, while serving as
+          Chapter Representative for the CSI KSRMCE student chapter.
         </p>
-        <div class="btn-row">
-          <a href="#projects" class="btn btn-primary">Explore Projects</a>
-          <a href="https://in.linkedin.com/in/rajeev2006" target="_blank" class="btn btn-outline">LinkedIn ↗</a>
-          <a href="https://github.com/RAJEEVKINKIRI" target="_blank" class="btn btn-outline">GitHub ↗</a>
+
+        <div class="hero-actions">
+          <a href="#work" class="btn btn-primary">Explore Work ↓</a>
+          <a href="https://in.linkedin.com/in/rajeev2006" target="_blank" class="btn btn-ghost">LinkedIn ↗</a>
+          <a href="https://github.com/RAJEEVKINKIRI" target="_blank" class="btn btn-ghost">GitHub ↗</a>
+        </div>
+
+        <div class="hero-metrics">
+          <div>
+            <div class="metric-val">8.9</div>
+            <div class="metric-lbl">B.Tech CGPA</div>
+          </div>
+          <div>
+            <div class="metric-val">07</div>
+            <div class="metric-lbl">Industry Simulations</div>
+          </div>
+          <div>
+            <div class="metric-val">27+</div>
+            <div class="metric-lbl">Hackathon Teams Led</div>
+          </div>
         </div>
       </div>
 
-      <!-- Clean Portrait with Shimmer-to-Sharp Reveal (No SIH badge / No overlays) -->
-      <div class="photo-wrap">
-        <div class="photo-frame">
-          <div class="photo-inner">
-            <div class="photo-loader" id="photoLoader">
-              <div class="spinner"></div>
+      <!-- CLEAN NATURAL STUDIO PORTRAIT -->
+      <div class="portrait-col">
+        <div class="viewfinder" id="viewfinder">
+          <span class="vf-corner vf-tl"></span>
+          <span class="vf-corner vf-tr"></span>
+          <span class="vf-corner vf-bl"></span>
+          <span class="vf-corner vf-br"></span>
+          <div class="portrait-box">
+            <div class="photo-curtain" id="photoCurtain">
+              <div class="curtain-bar"><div class="curtain-fill"></div></div>
             </div>
             <img id="profileImg" src="profile.jpg.jpeg" alt="Rajeev Reddy Kinkiri" />
-            <div class="photo-fallback" id="photoFallback">
-              <div class="fallback-rr">RR</div>
-              <strong>Rajeev Reddy Kinkiri</strong>
-            </div>
+            <div class="photo-fallback" id="photoFallback">RAJEEV REDDY KINKIRI</div>
           </div>
+        </div>
+        <div class="portrait-caption">
+          <span>RAJEEV REDDY KINKIRI</span>
+          <span>14.4673° N, 78.8242° E</span>
         </div>
       </div>
     </section>
 
-    <!-- Projects -->
-    <section id="projects">
-      <h2 class="sec-title">FEATURED <span>PROJECTS</span></h2>
-      <p class="sec-sub">Click any card to read more details.</p>
+    <!-- 01. WORK & INTERACTIVE SIGNAL LAB -->
+    <section id="work">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">01 / FEATURED WORK</span>
+          <h2>Selected Projects &amp; Audio Lab</h2>
+        </div>
+        <p>From real-time voice-cloning defense pipelines to data analytics and responsive web apps.</p>
+      </div>
 
-      <div class="projects-grid">
-        <div class="card project-card" onclick="openProject(0)">
+      <div class="bento-grid">
+        <!-- Flagship Interactive VoxMind Card -->
+        <div class="bento-card voxmind-card">
           <div>
-            <div class="proj-label">Smart India Hackathon 2026 • SIH26104</div>
-            <h3>VoxMind — Voice Cloning Detection</h3>
-            <p>End-to-end ML pipeline classifying speech as authentic or cloned using F0, MFCC, spectrograms, speaker embeddings, and CNN/RNN/Transformers.</p>
+            <span class="mono" style="font-size:0.74rem; color:var(--accent);">FLAGSHIP • SMART INDIA HACKATHON 2026 (SIH26104)</span>
+            <h3 style="font-size:1.55rem; margin:8px 0 10px;">VoxMind — Real-Time Voice Cloning Detection</h3>
+            <p style="color:var(--muted); font-size:0.94rem;">
+              End-to-end ML pipeline classifying speech as authentic or AI-cloned by extracting F0 pitch, MFCCs, spectrograms, pauses, and speaker embeddings through CNN / RNN / Transformer layers.
+            </p>
+            <div class="tag-row">
+              <span class="tag">Python</span>
+              <span class="tag">TensorFlow / PyTorch</span>
+              <span class="tag">librosa</span>
+              <span class="tag">SciPy</span>
+              <span class="tag">Flask API</span>
+            </div>
+            <button class="proj-link" onclick="openProject(0)">Inspect full architecture →</button>
           </div>
-          <div class="tags">
-            <span class="tag">Python</span>
-            <span class="tag">TensorFlow / PyTorch</span>
-            <span class="tag">librosa</span>
-            <span class="tag">SciPy</span>
+
+          <!-- Interactive Canvas Signal Simulator -->
+          <div class="signal-lab">
+            <div class="lab-top">
+              <span class="lab-title">VOXMIND_SPECTRUM_SIM.JS</span>
+              <div class="mode-switch">
+                <button class="mode-btn active-human" id="btnHuman" onclick="setSignalMode('human')">Human Voice</button>
+                <button class="mode-btn" id="btnClone" onclick="setSignalMode('clone')">Cloned Speech</button>
+              </div>
+            </div>
+            <canvas id="signalCanvas"></canvas>
+            <div class="lab-readout">
+              <span id="labMetrics" style="color:var(--muted);">F0: 138Hz • MFCC Var: Natural</span>
+              <span id="labResult" style="color:var(--emerald); font-weight:600;">Authentic • 96.4%</span>
+            </div>
           </div>
         </div>
 
-        <div class="card project-card" onclick="openProject(1)">
-          <div>
-            <div class="proj-label">Academic Project</div>
-            <h3>Student Marks Analyzer</h3>
-            <p>Python data tool that processes student marks with Pandas and presents subject-wise performance insights through Matplotlib visualizations.</p>
-          </div>
-          <div class="tags">
+        <!-- Secondary Project Cards -->
+        <div class="bento-card">
+          <span class="mono" style="font-size:0.72rem; color:var(--muted);">02 • DATA ANALYTICS</span>
+          <h3 style="font-size:1.15rem; margin:8px 0;">Student Marks Analyzer</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">
+            Python tool cleaning academic scores with Pandas and visualizing subject-wise distributions via Matplotlib.
+          </p>
+          <div class="tag-row">
             <span class="tag">Python</span>
             <span class="tag">Pandas</span>
             <span class="tag">Matplotlib</span>
           </div>
+          <button class="proj-link" onclick="openProject(1)">Details →</button>
         </div>
 
-        <div class="card project-card" onclick="openProject(2)">
-          <div>
-            <div class="proj-label">Web Application</div>
-            <h3>Sports Management Website</h3>
-            <p>Responsive campus web app built for student sports registrations and showcasing past college tournament highlights.</p>
-          </div>
-          <div class="tags">
-            <span class="tag">HTML</span>
-            <span class="tag">CSS</span>
-            <span class="tag">JavaScript</span>
-          </div>
-        </div>
-
-        <div class="card project-card" onclick="openProject(3)">
-          <div>
-            <div class="proj-label">GitHub Pages</div>
-            <h3>Personal Developer Portfolio</h3>
-            <p>Clean, responsive dark-themed personal portfolio engineered and deployed on GitHub Pages.</p>
-          </div>
-          <div class="tags">
+        <div class="bento-card">
+          <span class="mono" style="font-size:0.72rem; color:var(--muted);">03 • WEB PLATFORM</span>
+          <h3 style="font-size:1.15rem; margin:8px 0;">Sports Management Website</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">
+            Responsive web app built for student sports event registrations and archiving past campus tournaments.
+          </p>
+          <div class="tag-row">
             <span class="tag">HTML5</span>
             <span class="tag">CSS3</span>
+            <span class="tag">JavaScript</span>
+          </div>
+          <button class="proj-link" onclick="openProject(2)">Details →</button>
+        </div>
+
+        <div class="bento-card">
+          <span class="mono" style="font-size:0.72rem; color:var(--muted);">04 • DEPLOYMENT</span>
+          <h3 style="font-size:1.15rem; margin:8px 0;">GitHub Pages Portfolio</h3>
+          <p style="color:var(--muted); font-size:0.9rem;">
+            Handcrafted responsive portfolio built with modern CSS, interactive canvas visuals, and GitHub Pages.
+          </p>
+          <div class="tag-row">
+            <span class="tag">UI Engineering</span>
+            <span class="tag">Canvas API</span>
             <span class="tag">GitHub Pages</span>
           </div>
+          <button class="proj-link" onclick="openProject(3)">Details →</button>
         </div>
       </div>
     </section>
 
-    <!-- Skills & Experience -->
-    <section id="skills">
-      <h2 class="sec-title">SKILLS & <span>BACKGROUND</span></h2>
-      <p class="sec-sub">Core technologies, leadership, education, and industry simulations.</p>
+    <!-- 02. STACK & CREDENTIALS -->
+    <section id="background">
+      <div class="sec-head">
+        <div>
+          <span class="sec-num">02 / CAPABILITIES &amp; TRACK RECORD</span>
+          <h2>Stack, Leadership &amp; Simulations</h2>
+        </div>
+        <p>Combining deep learning and signal processing with campus leadership and enterprise simulations.</p>
+      </div>
 
-      <div class="split-grid">
-        <div class="card">
-          <h3 style="margin-bottom: 14px;">Technical Skills</h3>
-          <div class="tabs" id="skillTabs">
-            <button class="tab-btn active" data-cat="ml">ML & Audio</button>
-            <button class="tab-btn" data-cat="lang">Languages</button>
-            <button class="tab-btn" data-cat="web">Web & Cloud</button>
-            <button class="tab-btn" data-cat="core">Core CS</button>
+      <div class="exp-layout">
+        <div class="bento-card">
+          <div class="stack-group">
+            <div class="stack-label">Machine Learning &amp; Audio AI</div>
+            <div class="tag-row" style="margin-top:0;">
+              <span class="tag">TensorFlow</span><span class="tag">PyTorch</span><span class="tag">scikit-learn</span>
+              <span class="tag">CNN / RNN / Transformers</span><span class="tag">librosa</span>
+              <span class="tag">SciPy</span><span class="tag">MFCC / FFT</span><span class="tag">Speaker Embeddings</span>
+            </div>
           </div>
-          <div class="skills-list" id="skillsList"></div>
+          <div class="stack-group">
+            <div class="stack-label">Languages &amp; Data</div>
+            <div class="tag-row" style="margin-top:0;">
+              <span class="tag">Python</span><span class="tag">Java</span><span class="tag">C</span>
+              <span class="tag">SQL (MySQL)</span><span class="tag">Pandas</span><span class="tag">NumPy</span><span class="tag">Matplotlib</span>
+            </div>
+          </div>
+          <div class="stack-group">
+            <div class="stack-label">Web, Cloud &amp; CS Core</div>
+            <div class="tag-row" style="margin-top:0;">
+              <span class="tag">Flask</span><span class="tag">REST APIs</span><span class="tag">React.js</span>
+              <span class="tag">Tailwind CSS</span><span class="tag">GitHub Actions</span>
+              <span class="tag">DSA</span><span class="tag">Software Architecture</span><span class="tag">IAM Basics</span>
+            </div>
+          </div>
         </div>
 
-        <div class="card timeline">
-          <div class="tl-item">
-            <div class="tl-meta">LEADERSHIP • CSI KSRMCE</div>
-            <h4>Chapter Representative — Computer Society of India</h4>
-            <p>Lead chapter activities & events; coordinated HACKSPRINT 6.0 (27 teams) and co-delivered the "Code Your Identity" hands-on workshop.</p>
+        <div class="bento-card">
+          <div class="exp-tabs">
+            <button class="exp-tab active" data-panel="leadership">Leadership</button>
+            <button class="exp-tab" data-panel="simulations">Simulations (7)</button>
+            <button class="exp-tab" data-panel="education">Education &amp; Events</button>
           </div>
 
-          <div class="tl-item">
-            <div class="tl-meta">EDUCATION • 2024 – 2028</div>
-            <h4>B.Tech CSE (AI & ML) — K.S.R.M. College of Engineering</h4>
-            <p>Autonomous, Kadapa • CGPA: 8.9 (1st Year).</p>
+          <div class="exp-panel active" id="panel-leadership">
+            <div class="row-item">
+              <div class="row-top"><strong>Chapter Representative — CSI KSRMCE</strong><span>Student Chapter</span></div>
+              <p>Lead chapter activities, logistics, branding, and technical/sports events at K.S.R.M. College of Engineering.</p>
+            </div>
+            <div class="row-item">
+              <div class="row-top"><strong>Student Coordinator — HACKSPRINT 6.0</strong><span>Sep 2026</span></div>
+              <p>Coordinated the college hackathon organized by CSI &amp; Dept. of CSE, drawing 27 registered teams.</p>
+            </div>
+            <div class="row-item">
+              <div class="row-top"><strong>Resource Person — “Code Your Identity”</strong><span>Aug 2026</span></div>
+              <p>Co-delivered hands-on workshop for 2nd &amp; 3rd year CSE students; also led Canva &amp; HTML workshops.</p>
+            </div>
           </div>
 
-          <div class="tl-item">
-            <div class="tl-meta">SIMULATIONS & ACHIEVEMENTS</div>
-            <h4>7 Industry Simulations & National Symposium</h4>
-            <p>Forage simulations with Walmart Global Tech, Tata (GenAI Analytics & IAM), Datacom & Deloitte; be10X AI workshop; paper presentation at SAMSLESHANA-2K26 & INNOKONNECT-2025.</p>
+          <div class="exp-panel" id="panel-simulations">
+            <div class="row-item">
+              <div class="row-top"><strong>Walmart Global Tech (Forage)</strong><span>Aug 2026</span></div>
+              <p>Advanced Software Engineering — Advanced Data Structures, Software Architecture, Relational DB Design, Data Munging.</p>
+            </div>
+            <div class="row-item">
+              <div class="row-top"><strong>Tata (Forage) — GenAI &amp; Cybersecurity</strong><span>Jul 2026</span></div>
+              <p>GenAI-Powered Data Analytics (risk profiling, delinquency prediction) &amp; Cybersecurity Analyst (IAM strategy).</p>
+            </div>
+            <div class="row-item">
+              <div class="row-top"><strong>Datacom, Deloitte &amp; be10X</strong><span>Aug–Oct 2026</span></div>
+              <p>Cloud &amp; Cyber Ops (Datacom), Cyber Job Simulation (Deloitte), and AI Tools &amp; Claude Workshop (be10X).</p>
+            </div>
+          </div>
+
+          <div class="exp-panel" id="panel-education">
+            <div class="row-item">
+              <div class="row-top"><strong>B.Tech CSE (AI &amp; ML) — KSRMCE</strong><span>2024 – 2028</span></div>
+              <p>K.S.R.M. College of Engineering, Kadapa (Autonomous) • CGPA: 8.9 (1st Year).</p>
+            </div>
+            <div class="row-item">
+              <div class="row-top"><strong>Paper Presentation — SAMSLESHANA-2K26</strong><span>Feb 2026</span></div>
+              <p>National-level technical symposium, Annamacharya Institute of Technology &amp; Sciences, Kadapa.</p>
+            </div>
+            <div class="row-item">
+              <div class="row-top"><strong>INNOKONNECT-2025 &amp; CSI Contests</strong><span>2024 – 2025</span></div>
+              <p>Institution Innovation Council challenge, Design Storm, Code Relay Challenge, and technical fest volunteering.</p>
+            </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- Contact -->
+    <!-- 03. CONTACT -->
     <section id="contact">
-      <h2 class="sec-title">GET IN <span>TOUCH</span></h2>
-      <p class="sec-sub">Open to Machine Learning internships, projects, and collaborations.</p>
+      <div class="contact-grid">
+        <div>
+          <span class="sec-num">03 / CONTACT</span>
+          <h2 style="font-size: clamp(1.8rem, 3.2vw, 2.5rem); letter-spacing:-0.8px; margin-bottom:10px;">
+            Let's build something <span class="serif" style="font-style:italic; color:var(--accent);">meaningful.</span>
+          </h2>
+          <p style="color:var(--muted); font-size:0.95rem;">
+            Open to Machine Learning internships, AI/Voice Security research collaborations, and full-stack software projects.
+          </p>
+        </div>
 
-      <div class="contact-bar">
-        <a class="contact-pill" href="mailto:rajeevkinkiri@gmail.com">📧 rajeevkinkiri@gmail.com</a>
-        <a class="contact-pill" href="tel:+919573742599">📱 +91 95737 42599</a>
-        <a class="contact-pill" href="https://in.linkedin.com/in/rajeev2006" target="_blank">🔗 LinkedIn ↗</a>
-        <a class="contact-pill" href="https://github.com/RAJEEVKINKIRI" target="_blank">💻 GitHub ↗</a>
+        <div class="contact-links">
+          <a class="c-link" href="mailto:rajeevkinkiri@gmail.com">
+            <div><small>EMAIL</small>rajeevkinkiri@gmail.com</div>
+            <span>↗</span>
+          </a>
+          <a class="c-link" href="tel:+919573742599">
+            <div><small>PHONE</small>+91 95737 42599</div>
+            <span>↗</span>
+          </a>
+          <a class="c-link" href="https://in.linkedin.com/in/rajeev2006" target="_blank">
+            <div><small>LINKEDIN</small>in.linkedin.com/in/rajeev2006</div>
+            <span>↗</span>
+          </a>
+          <a class="c-link" href="https://github.com/RAJEEVKINKIRI" target="_blank">
+            <div><small>GITHUB</small>github.com/RAJEEVKINKIRI</div>
+            <span>↗</span>
+          </a>
+        </div>
       </div>
     </section>
+
+    <footer>
+      <span>© <span id="year"></span> Rajeev Reddy Kinkiri</span>
+      <span class="mono">Kadapa, Andhra Pradesh, India</span>
+    </footer>
   </main>
 
-  <footer>
-    <div class="container">
-      © <span id="year"></span> Rajeev Reddy Kinkiri • Kadapa, Andhra Pradesh, India
-    </div>
-  </footer>
-
-  <!-- Clean Project Modal -->
+  <!-- Project Modal -->
   <div class="modal-backdrop" id="projectModal">
     <div class="modal-box">
       <button class="modal-close" id="modalClose" aria-label="Close">✕</button>
-      <div id="mLabel" class="proj-label"></div>
-      <h2 id="mTitle" style="margin-bottom: 12px;"></h2>
-      <div id="mTags" class="tags"></div>
+      <div id="mLabel" class="mono" style="font-size:0.74rem; color:var(--accent); margin-bottom:6px;"></div>
+      <h2 id="mTitle" style="font-size:1.4rem; margin-bottom:12px;"></h2>
+      <div id="mTags" class="tag-row" style="margin-top:0;"></div>
       <ul id="mBullets" class="modal-list"></ul>
     </div>
   </div>
 
   <script>
-    // 1. Smooth Photo Loading & Reveal
+    // 1. Live IST Clock in Header
+    function updateClock() {
+      const now = new Date();
+      const ist = now.toLocaleTimeString("en-IN", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: true
+      });
+      document.getElementById("istTime").textContent = `KADAPA, IN • ${ist}`;
+    }
+    updateClock();
+    setInterval(updateClock, 15000);
+
+    // 2. Smooth Curtain Photo Reveal + Subtle Parallax Tilt
     const img = document.getElementById("profileImg");
-    const loader = document.getElementById("photoLoader");
+    const curtain = document.getElementById("photoCurtain");
     const fallback = document.getElementById("photoFallback");
 
     function revealPhoto() {
       setTimeout(() => {
-        loader.classList.add("hidden");
+        curtain.classList.add("revealed");
         img.classList.add("loaded");
-      }, 350);
+      }, 320);
     }
     function failPhoto() {
-      loader.classList.add("hidden");
+      curtain.classList.add("revealed");
       img.style.display = "none";
       fallback.style.display = "flex";
     }
@@ -649,69 +1034,155 @@
       img.addEventListener("error", failPhoto);
     }
 
-    // 2. Mobile Menu
+    const vf = document.getElementById("viewfinder");
+    vf.addEventListener("mousemove", (e) => {
+      const r = vf.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      const y = ((e.clientY - r.top) / r.height - 0.5) * -6;
+      vf.style.transform = `perspective(900px) rotateX(${y}deg) rotateY(${x}deg)`;
+    });
+    vf.addEventListener("mouseleave", () => vf.style.transform = "none");
+
+    // 3. Subtle Cursor Border Spotlight on Bento Cards
+    document.querySelectorAll(".bento-card").forEach(card => {
+      card.addEventListener("mousemove", (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${e.clientX - r.left}px`);
+        card.style.setProperty("--my", `${e.clientY - r.top}px`);
+      });
+    });
+
+    // 4. Interactive VoxMind Signal & Spectrum Canvas
+    const canvas = document.getElementById("signalCanvas");
+    const ctx = canvas.getContext("2d");
+    let signalMode = "human";
+    let phase = 0;
+
+    function setSignalMode(mode) {
+      signalMode = mode;
+      const btnH = document.getElementById("btnHuman");
+      const btnC = document.getElementById("btnClone");
+      const metrics = document.getElementById("labMetrics");
+      const result = document.getElementById("labResult");
+
+      if (mode === "human") {
+        btnH.className = "mode-btn active-human";
+        btnC.className = "mode-btn";
+        metrics.textContent = "F0: 138Hz • Micro-Prosody: Natural";
+        result.textContent = "Authentic • 96.4%";
+        result.style.color = "var(--emerald)";
+      } else {
+        btnH.className = "mode-btn";
+        btnC.className = "mode-btn active-clone";
+        metrics.textContent = "F0: Flat Spectral Drift • High-Freq Artifact";
+        result.textContent = "Clone Detected • 94.8%";
+        result.style.color = "var(--accent)";
+      }
+    }
+
+    function resizeSignalCanvas() {
+      const dpr = window.devicePixelRatio || 1;
+      canvas.width = canvas.clientWidth * dpr;
+      canvas.height = canvas.clientHeight * dpr;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+    resizeSignalCanvas();
+    window.addEventListener("resize", resizeSignalCanvas);
+
+    function drawSignal() {
+      const w = canvas.clientWidth;
+      const h = canvas.clientHeight;
+      ctx.clearRect(0, 0, w, h);
+
+      // Draw subtle frequency bars in background
+      const bars = 42;
+      const barW = w / bars;
+      for (let i = 0; i < bars; i++) {
+        const norm = i / bars;
+        let amp;
+        if (signalMode === "human") {
+          amp = (Math.sin(phase * 1.4 + i * 0.35) * 0.35 + 0.5) * Math.exp(-norm * 1.1);
+        } else {
+          amp = (Math.sin(phase * 2.8 + i * 0.6) * 0.2 + 0.55) * (norm > 0.65 ? 0.75 : 0.45);
+        }
+        const bh = Math.max(6, amp * (h * 0.68));
+        ctx.fillStyle = signalMode === "human"
+          ? "rgba(45, 212, 191, 0.18)"
+          : "rgba(255, 77, 41, 0.22)";
+        ctx.fillRect(i * barW + 2, h - bh, barW - 4, bh);
+      }
+
+      // Draw primary waveform
+      ctx.beginPath();
+      for (let x = 0; x <= w; x += 3) {
+        const t = x / w;
+        const env = Math.sin(t * Math.PI);
+        const y = signalMode === "human"
+          ? h * 0.45 + (Math.sin(x * 0.04 + phase) * 20 + Math.sin(x * 0.11 - phase * 1.7) * 9) * env
+          : h * 0.45 + (Math.sin(x * 0.08 + phase * 2.2) * 22 + Math.cos(x * 0.25) * 6) * env;
+        if (x === 0) ctx.moveTo(x, y);
+        else ctx.lineTo(x, y);
+      }
+      ctx.strokeStyle = signalMode === "human" ? "#2dd4bf" : "#ff4d29";
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      phase += 0.055;
+      requestAnimationFrame(drawSignal);
+    }
+    drawSignal();
+
+    // 5. Experience Tabs
+    document.querySelectorAll(".exp-tab").forEach(tab => {
+      tab.addEventListener("click", () => {
+        document.querySelectorAll(".exp-tab").forEach(t => t.classList.remove("active"));
+        document.querySelectorAll(".exp-panel").forEach(p => p.classList.remove("active"));
+        tab.classList.add("active");
+        document.getElementById("panel-" + tab.dataset.panel).classList.add("active");
+      });
+    });
+
+    // 6. Mobile Menu
     const menuToggle = document.getElementById("menuToggle");
     const navLinks = document.getElementById("navLinks");
     menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
     navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-    // 3. Skills Tabs
-    const skillsMap = {
-      ml: ["TensorFlow", "PyTorch", "scikit-learn", "CNN / RNN / Transformers", "Speaker Embeddings", "librosa", "SciPy", "MFCC / Spectrogram / FFT", "Pandas & NumPy", "Matplotlib", "Prompt Engineering"],
-      lang: ["Python", "Java", "C", "SQL (MySQL)", "HTML5", "CSS3", "JavaScript"],
-      web: ["Flask", "REST APIs", "React.js", "Tailwind CSS", "Git & GitHub", "GitHub Actions", "Canva"],
-      core: ["Data Structures & Algorithms", "Software Architecture", "Relational Database Design", "Identity & Access Management (IAM)"]
-    };
-
-    function renderSkills(cat) {
-      document.getElementById("skillsList").innerHTML = skillsMap[cat]
-        .map(s => `<span class="skill-item">${s}</span>`).join("");
-    }
-    renderSkills("ml");
-
-    document.querySelectorAll("#skillTabs .tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll("#skillTabs .tab-btn").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderSkills(btn.dataset.cat);
-      });
-    });
-
-    // 4. Project Modal
+    // 7. Project Modal
     const projects = [
       {
-        label: "Smart India Hackathon 2026 • Team ID 19 • SIH26104",
+        label: "SMART INDIA HACKATHON 2026 • SIH26104 • TEAM ID 19",
         title: "VoxMind — Real-Time Voice Cloning Detection",
-        tags: ["Python", "TensorFlow / PyTorch", "librosa", "SciPy"],
+        tags: ["Python", "TensorFlow / PyTorch", "librosa", "SciPy", "Flask"],
         bullets: [
-          "Designed an end-to-end ML pipeline: audio preprocessing, feature extraction (F0, MFCC, spectrograms, speech rate, pauses), speaker embeddings, CNN/RNN/Transformer classification, and confidence scoring.",
-          "Planned deployment as a cloud-hosted Web API for banks, enterprises, and government voice-authentication workflows.",
+          "End-to-end ML pipeline: audio preprocessing, F0, MFCC, spectrograms, speech rate, pauses, speaker embeddings, and CNN/RNN/Transformer classification with confidence scoring.",
+          "Grounded in voice-uniqueness research on layered cues; planned as a cloud-hosted Web API for banks, enterprises, and government authentication.",
           "Defined mitigation strategies for accent variation, microphone quality, and adversarial attacks."
         ]
       },
       {
-        label: "Academic Project",
+        label: "ACADEMIC PROJECT",
         title: "Student Marks Analyzer",
         tags: ["Python", "Pandas", "Matplotlib"],
         bullets: [
-          "Built a Python tool that analyzes student mark sheets using Pandas.",
-          "Visualized performance distributions and subject-wise averages using Matplotlib."
+          "Built a Python analytics tool processing student mark sheets with Pandas.",
+          "Visualized performance distributions and subject-wise insights via Matplotlib."
         ]
       },
       {
-        label: "Web Application",
+        label: "WEB APPLICATION",
         title: "Sports Management Website",
-        tags: ["HTML", "CSS", "JavaScript", "GitHub Pages"],
-        bullets: [
-          "Built a responsive web app for student sports registrations and past campus tournament results."
-        ]
-      },
-      {
-        label: "GitHub Pages",
-        title: "Personal Developer Portfolio",
         tags: ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
         bullets: [
-          "Designed and deployed a clean, responsive portfolio site on GitHub Pages."
+          "Responsive web app built for student sports event registrations and past campus tournament highlights."
+        ]
+      },
+      {
+        label: "GITHUB PAGES",
+        title: "Personal Developer Portfolio",
+        tags: ["HTML5", "CSS3", "Canvas API", "GitHub Pages"],
+        bullets: [
+          "Architectural portfolio featuring a live VoxMind audio spectrum simulation, curtain photo reveal, and live IST clock."
         ]
       }
     ];
