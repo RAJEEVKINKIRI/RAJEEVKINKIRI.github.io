@@ -3,16 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RAJEEV — The Series | ML Engineer & AI Voice Security</title>
+  <title>Rajeev Reddy Kinkiri — ML Engineer & AI Voice Security</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
       --bg: #07080d;
-      --bg-2: #0e1018;
-      --surface: #141724;
-      --surface-2: rgba(255, 255, 255, 0.05);
+      --surface: #121521;
       --border: rgba(255, 255, 255, 0.1);
       --red: #e50914;
       --pink: #ff2e63;
@@ -28,20 +26,19 @@
       font-family: 'Inter', system-ui, -apple-system, sans-serif;
       background-color: var(--bg);
       color: var(--text);
-      line-height: 1.55;
+      line-height: 1.6;
       overflow-x: hidden;
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar { height: 7px; width: 7px; }
     ::-webkit-scrollbar-track { background: #0a0b10; }
     ::-webkit-scrollbar-thumb { background: #2d3142; border-radius: 99px; }
     ::-webkit-scrollbar-thumb:hover { background: var(--red); }
 
-    .container { width: min(1240px, 92%); margin: 0 auto; }
+    .container { width: min(1180px, 92%); margin: 0 auto; }
 
     /* =========================================
-       1. WHO'S WATCHING? PROFILE GATE
+       WHO'S WATCHING? PROFILE GATE
        ========================================= */
     .profile-gate {
       position: fixed;
@@ -53,35 +50,33 @@
       align-items: center;
       justify-content: center;
       padding: 28px;
-      transition: opacity 0.55s ease, transform 0.55s ease, visibility 0.55s ease;
+      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
     }
     .profile-gate.hidden {
       opacity: 0;
-      transform: scale(1.05);
+      transform: scale(1.04);
       visibility: hidden;
       pointer-events: none;
     }
 
     .gate-brand {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.3rem;
+      font-size: 2.2rem;
       letter-spacing: 3px;
       color: var(--red);
       margin-bottom: 10px;
-      text-shadow: 0 0 24px rgba(229, 9, 20, 0.55);
     }
-
     .gate-title {
-      font-size: clamp(1.7rem, 4vw, 2.8rem);
+      font-size: clamp(1.7rem, 4vw, 2.6rem);
       font-weight: 600;
-      margin-bottom: 36px;
+      margin-bottom: 34px;
       text-align: center;
     }
 
     .profiles-grid {
       display: grid;
-      grid-template-columns: repeat(4, minmax(140px, 180px));
-      gap: 24px;
+      grid-template-columns: repeat(4, minmax(135px, 175px));
+      gap: 22px;
       justify-content: center;
     }
 
@@ -93,23 +88,22 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       transition: transform 0.25s ease, color 0.25s ease;
     }
     .profile-tile:hover { transform: translateY(-6px) scale(1.04); color: #fff; }
 
     .avatar-box {
-      width: 132px;
-      height: 132px;
+      width: 128px;
+      height: 128px;
       border-radius: 14px;
       overflow: hidden;
       border: 3px solid transparent;
       display: grid;
       place-items: center;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.8rem;
+      font-size: 2.6rem;
       color: #fff;
-      position: relative;
       transition: border-color 0.25s ease, box-shadow 0.25s ease;
     }
     .profile-tile:hover .avatar-box {
@@ -123,11 +117,11 @@
     .av-3 { background: linear-gradient(135deg, #7c3aed, #ff2e63); }
     .av-4 { background: linear-gradient(135deg, #f59e0b, #e50914); }
 
-    .profile-name { font-size: 1.05rem; font-weight: 600; color: inherit; }
-    .profile-sub { font-size: 0.78rem; color: #7e859c; line-height: 1.3; text-align: center; }
+    .profile-name { font-size: 1rem; font-weight: 600; }
+    .profile-sub { font-size: 0.76rem; color: #7e859c; line-height: 1.3; text-align: center; }
 
     /* =========================================
-       2. NAVBAR
+       NAVBAR
        ========================================= */
     header {
       position: fixed;
@@ -136,7 +130,7 @@
       right: 0;
       z-index: 150;
       background: linear-gradient(180deg, rgba(7, 8, 13, 0.92) 0%, transparent 100%);
-      transition: background 0.35s ease, border-color 0.35s ease;
+      transition: background 0.3s ease, border-color 0.3s ease;
     }
     header.scrolled {
       background: rgba(7, 8, 13, 0.94);
@@ -154,18 +148,16 @@
 
     .brand {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.95rem;
+      font-size: 1.9rem;
       letter-spacing: 2px;
       color: var(--red);
       text-decoration: none;
-      text-shadow: 0 0 16px rgba(229, 9, 20, 0.4);
-      flex-shrink: 0;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 20px;
+      gap: 22px;
       list-style: none;
     }
     .nav-links a {
@@ -174,9 +166,8 @@
       font-size: 0.88rem;
       font-weight: 500;
       transition: color 0.2s;
-      white-space: nowrap;
     }
-    .nav-links a:hover, .nav-links a.active { color: #fff; font-weight: 600; }
+    .nav-links a:hover { color: #fff; }
 
     .nav-right { display: flex; align-items: center; gap: 10px; }
 
@@ -192,9 +183,8 @@
       font-size: 0.8rem;
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.2s, background 0.2s;
     }
-    .profile-chip:hover { border-color: var(--red); background: rgba(229, 9, 20, 0.16); }
+    .profile-chip:hover { border-color: var(--red); }
     .profile-chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
 
     .menu-toggle {
@@ -206,138 +196,107 @@
       height: 38px;
       border-radius: 8px;
       cursor: pointer;
-      font-size: 1.1rem;
     }
 
     /* =========================================
-       3. HERO SECTION (NETFLIX FEATURE)
+       HERO SECTION (CLEANED UP)
        ========================================= */
     .hero {
-      position: relative;
-      min-height: 94vh;
-      padding: 104px 0 60px;
+      min-height: 88vh;
+      padding: 110px 0 56px;
       display: grid;
       grid-template-columns: 1.2fr 0.85fr;
       align-items: center;
-      gap: 44px;
+      gap: 48px;
       background:
-        radial-gradient(circle at 78% 42%, rgba(229, 9, 20, 0.24), transparent 48%),
-        radial-gradient(circle at 18% 82%, rgba(255, 46, 99, 0.12), transparent 44%);
+        radial-gradient(circle at 78% 42%, rgba(229, 9, 20, 0.2), transparent 48%),
+        radial-gradient(circle at 18% 82%, rgba(255, 46, 99, 0.09), transparent 44%);
     }
 
     .series-tag {
       display: inline-flex;
       align-items: center;
       gap: 10px;
-      margin-bottom: 10px;
-      font-size: 0.86rem;
+      margin-bottom: 12px;
+      font-size: 0.84rem;
       font-weight: 700;
-      letter-spacing: 3px;
-      color: #e2e8f0;
+      letter-spacing: 2.5px;
+      color: #cbd5e1;
     }
     .n-badge {
       display: inline-grid;
       place-items: center;
       width: 22px;
-      height: 28px;
+      height: 26px;
       background: var(--red);
       color: #fff;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.25rem;
+      font-size: 1.2rem;
       border-radius: 3px;
-      box-shadow: 0 0 14px rgba(229, 9, 20, 0.65);
     }
 
     .hero-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(3.6rem, 8.5vw, 6.2rem);
-      line-height: 0.92;
-      letter-spacing: 2px;
-      color: #fff;
-      text-shadow: 0 10px 34px rgba(0, 0, 0, 0.7);
-    }
-
-    .hero-subtitle {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(1.5rem, 3vw, 2.2rem);
-      letter-spacing: 6px;
-      background: linear-gradient(90deg, var(--red), var(--pink));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-      margin-bottom: 16px;
-    }
-
-    .meta-badges {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 8px;
-      margin-bottom: 16px;
-    }
-    .meta-pill {
-      padding: 4px 10px;
-      border-radius: 5px;
-      font-size: 0.78rem;
-      font-weight: 600;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      color: #e2e8f0;
-    }
-    .meta-pill.match { color: #46d369; border-color: rgba(70, 211, 105, 0.35); background: rgba(70, 211, 105, 0.1); }
-    .meta-pill.hd { border-color: rgba(229, 9, 20, 0.5); color: #ff6b81; }
-
-    .hero-headline {
-      font-size: 0.95rem;
-      font-weight: 700;
+      font-size: clamp(3.3rem, 7.2vw, 5.4rem);
+      line-height: 0.94;
       letter-spacing: 1.5px;
       color: #fff;
-      margin-bottom: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-headline {
+      font-size: 0.94rem;
+      font-weight: 700;
+      letter-spacing: 1.4px;
+      color: var(--red);
+      margin-bottom: 14px;
     }
 
     .hero-desc {
       color: var(--muted);
-      max-width: 600px;
+      max-width: 560px;
       font-size: 1rem;
-      margin-bottom: 26px;
+      margin-bottom: 28px;
     }
 
-    .hero-btns { display: flex; flex-wrap: wrap; gap: 14px; }
+    .hero-btns { display: flex; flex-wrap: wrap; gap: 12px; }
 
-    .btn-play {
-      padding: 13px 28px;
+    .btn-primary-red {
+      padding: 12px 24px;
       border-radius: 8px;
       border: none;
-      background: #fff;
-      color: #000;
+      background: var(--red);
+      color: #fff;
       font-weight: 700;
-      font-size: 0.98rem;
+      font-size: 0.95rem;
+      text-decoration: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      transition: transform 0.2s, background 0.2s;
+      gap: 8px;
+      transition: transform 0.2s, opacity 0.2s;
     }
-    .btn-play:hover { background: rgba(255, 255, 255, 0.85); transform: scale(1.03); }
+    .btn-primary-red:hover { opacity: 0.9; transform: translateY(-2px); }
 
     .btn-glass {
-      padding: 13px 26px;
+      padding: 12px 24px;
       border-radius: 8px;
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      background: rgba(109, 109, 110, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.08);
       backdrop-filter: blur(10px);
       color: #fff;
       font-weight: 600;
-      font-size: 0.96rem;
+      font-size: 0.95rem;
       cursor: pointer;
       text-decoration: none;
       display: inline-flex;
       align-items: center;
-      gap: 9px;
-      transition: transform 0.2s, background 0.2s, border-color 0.2s;
+      gap: 8px;
+      transition: transform 0.2s, border-color 0.2s, background 0.2s;
     }
-    .btn-glass:hover { background: rgba(109, 109, 110, 0.65); border-color: var(--red); transform: scale(1.03); }
+    .btn-glass:hover { background: rgba(255, 255, 255, 0.14); border-color: var(--red); transform: translateY(-2px); }
 
-    /* Hero Portrait + Attractive Loading */
+    /* Clean Portrait (NO overlays / NO SIH badge) */
     .hero-portrait-wrap {
       display: flex;
       justify-content: center;
@@ -346,12 +305,12 @@
 
     .portrait-stage {
       position: relative;
-      width: min(370px, 100%);
+      width: min(350px, 100%);
       aspect-ratio: 4 / 5;
-      border-radius: 22px;
-      padding: 4px;
+      border-radius: 20px;
+      padding: 3px;
       background: linear-gradient(145deg, var(--red), var(--pink), #1e1b4b);
-      box-shadow: 0 30px 70px rgba(229, 9, 20, 0.34), 0 0 40px rgba(255, 46, 99, 0.18);
+      box-shadow: 0 26px 65px rgba(229, 9, 20, 0.26);
       transition: transform 0.16s ease-out;
       overflow: hidden;
     }
@@ -360,12 +319,11 @@
       position: relative;
       width: 100%;
       height: 100%;
-      border-radius: 18px;
+      border-radius: 17px;
       overflow: hidden;
-      background: radial-gradient(circle at center, #3b0a14 0%, #0b0c12 85%);
+      background: #0d0f17;
     }
 
-    /* Attractive Shimmer Loader */
     .photo-loader {
       position: absolute;
       inset: 0;
@@ -390,8 +348,8 @@
     .photo-loader.hidden { opacity: 0; visibility: hidden; pointer-events: none; }
 
     .red-spinner {
-      width: 44px;
-      height: 44px;
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       border: 3px solid rgba(255, 255, 255, 0.12);
       border-top-color: var(--red);
@@ -406,51 +364,16 @@
       object-fit: cover;
       display: block;
       opacity: 0;
-      filter: blur(18px) saturate(1.1);
-      transform: scale(1.12);
-      transition: opacity 0.9s ease, filter 1s cubic-bezier(0.22, 1, 0.36, 1), transform 1.1s cubic-bezier(0.22, 1, 0.36, 1);
+      filter: blur(16px);
+      transform: scale(1.08);
+      transition: opacity 0.85s ease, filter 0.95s ease, transform 1s ease;
     }
     .portrait-img.loaded {
       opacity: 1;
-      filter: blur(0px) saturate(1.04);
+      filter: blur(0px);
       transform: scale(1);
     }
-    .portrait-stage:hover .portrait-img.loaded { transform: scale(1.04); }
-
-    .portrait-vignette {
-      position: absolute;
-      inset: 0;
-      z-index: 2;
-      pointer-events: none;
-      background: linear-gradient(180deg, transparent 50%, rgba(7, 8, 13, 0.9) 100%);
-    }
-
-    .portrait-badge {
-      position: absolute;
-      z-index: 3;
-      bottom: 16px;
-      left: 16px;
-      right: 16px;
-      padding: 12px 14px;
-      border-radius: 12px;
-      background: rgba(15, 16, 24, 0.78);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-    }
-    .portrait-badge strong { font-size: 0.92rem; display: block; }
-    .portrait-badge span { font-size: 0.75rem; color: #cbd5e1; }
-    .live-pill {
-      font-size: 0.7rem;
-      font-weight: 700;
-      padding: 4px 9px;
-      border-radius: 4px;
-      background: var(--red);
-      color: #fff;
-      letter-spacing: 0.5px;
-    }
+    .portrait-stage:hover .portrait-img.loaded { transform: scale(1.03); }
 
     .photo-fallback {
       display: none;
@@ -466,32 +389,32 @@
       color: var(--muted);
     }
     .fallback-rr {
-      width: 82px;
-      height: 82px;
+      width: 78px;
+      height: 78px;
       border-radius: 50%;
       background: linear-gradient(135deg, var(--red), var(--pink));
       display: grid;
       place-items: center;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.2rem;
+      font-size: 2rem;
       color: #fff;
     }
 
     /* =========================================
-       4. SHARED SECTIONS & CAROUSELS
+       SECTIONS & CAROUSELS
        ========================================= */
-    section { padding: 54px 0; }
+    section { padding: 56px 0; }
 
     .row-head {
       display: flex;
       align-items: flex-end;
       justify-content: space-between;
-      margin-bottom: 20px;
+      margin-bottom: 22px;
       gap: 16px;
     }
     .row-title {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: clamp(1.7rem, 3vw, 2.3rem);
+      font-size: clamp(1.7rem, 3vw, 2.2rem);
       letter-spacing: 1.5px;
       line-height: 1;
     }
@@ -507,7 +430,6 @@
       border: 1px solid var(--border);
       color: #fff;
       cursor: pointer;
-      font-size: 1.1rem;
       display: grid;
       place-items: center;
       transition: background 0.2s, border-color 0.2s;
@@ -519,84 +441,43 @@
       gap: 18px;
       overflow-x: auto;
       scroll-snap-type: x mandatory;
-      padding: 8px 4px 18px;
+      padding: 6px 4px 16px;
       scroll-behavior: smooth;
     }
     .carousel > * { scroll-snap-align: start; flex-shrink: 0; }
 
-    /* Continue Exploring Cards */
-    .explore-card {
-      width: 280px;
-      height: 175px;
-      border-radius: 14px;
-      padding: 22px;
-      position: relative;
-      overflow: hidden;
-      text-decoration: none;
-      color: #fff;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      border: 1px solid rgba(255, 255, 255, 0.14);
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
-    }
-    .explore-card:hover { transform: scale(1.045) translateY(-4px); box-shadow: 0 18px 38px rgba(0, 0, 0, 0.55); }
-    .explore-num {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 3.4rem;
-      line-height: 0.9;
-      opacity: 0.28;
-      position: absolute;
-      right: 16px;
-      top: 12px;
-    }
-    .explore-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.65rem; letter-spacing: 1px; }
-    .explore-card p { font-size: 0.84rem; color: rgba(255, 255, 255, 0.86); }
-
-    /* =========================================
-       5. THE FULL STORY (ABOUT SECTION)
-       ========================================= */
+    /* About */
     .about-grid {
       display: grid;
-      grid-template-columns: 0.85fr 1.25fr;
-      gap: 34px;
+      grid-template-columns: 0.8fr 1.25fr;
+      gap: 32px;
       align-items: center;
-      background: linear-gradient(135deg, rgba(229, 9, 20, 0.08), rgba(20, 23, 36, 0.9));
+      background: linear-gradient(135deg, rgba(229, 9, 20, 0.07), rgba(18, 21, 33, 0.92));
       border: 1px solid var(--border);
-      border-radius: 20px;
-      padding: 32px;
+      border-radius: 18px;
+      padding: 30px;
     }
 
     .about-photo-box {
-      border-radius: 16px;
+      border-radius: 14px;
       overflow: hidden;
-      position: relative;
       aspect-ratio: 4 / 5;
-      border: 2px solid rgba(229, 9, 20, 0.45);
+      border: 1px solid rgba(255, 255, 255, 0.12);
       background: #10121c;
     }
     .about-photo-box img { width: 100%; height: 100%; object-fit: cover; display: block; }
-    .about-name-overlay {
-      position: absolute;
-      inset: auto 0 0 0;
-      padding: 20px 18px 16px;
-      background: linear-gradient(180deg, transparent, rgba(0, 0, 0, 0.92));
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.7rem;
-      letter-spacing: 1.5px;
-    }
 
     .info-cards {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 12px;
-      margin: 20px 0;
+      margin: 18px 0;
     }
     .info-mini {
       background: rgba(255, 255, 255, 0.04);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 13px 15px;
+      border-radius: 10px;
+      padding: 12px 14px;
     }
     .info-mini small { color: var(--red); font-weight: 700; font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.8px; display: block; }
     .info-mini span { font-size: 0.88rem; color: #e2e8f0; font-weight: 500; }
@@ -607,34 +488,28 @@
       font-weight: 600;
       padding: 5px 11px;
       border-radius: 6px;
-      background: rgba(229, 9, 20, 0.14);
-      border: 1px solid rgba(229, 9, 20, 0.3);
+      background: rgba(229, 9, 20, 0.13);
+      border: 1px solid rgba(229, 9, 20, 0.28);
       color: #ff8fa3;
     }
 
-    /* =========================================
-       6. ORIGINALS — FEATURED PROJECTS
-       ========================================= */
+    /* Originals — Projects */
     .project-card {
-      width: 360px;
-      border-radius: 16px;
+      width: 340px;
+      border-radius: 14px;
       overflow: hidden;
       background: var(--surface);
       border: 1px solid var(--border);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      transition: transform 0.28s ease, border-color 0.28s ease, box-shadow 0.28s ease;
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .project-card:hover {
-      transform: scale(1.03) translateY(-5px);
-      border-color: var(--red);
-      box-shadow: 0 22px 45px rgba(229, 9, 20, 0.22);
-    }
+    .project-card:hover { transform: translateY(-5px); border-color: var(--red); }
 
     .project-visual {
-      height: 190px;
-      padding: 20px;
+      height: 155px;
+      padding: 18px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
@@ -643,35 +518,31 @@
     }
     .project-graphic {
       position: absolute;
-      right: -12px;
+      right: -10px;
       bottom: -14px;
-      font-size: 6rem;
-      opacity: 0.2;
+      font-size: 5rem;
+      opacity: 0.18;
       pointer-events: none;
     }
     .orig-tag {
       align-self: flex-start;
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      font-size: 0.72rem;
-      font-weight: 800;
-      letter-spacing: 1.5px;
-      padding: 4px 10px;
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      padding: 4px 9px;
       border-radius: 4px;
       background: rgba(0, 0, 0, 0.45);
       color: #fff;
     }
     .project-visual h3 {
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 1.85rem;
+      font-size: 1.7rem;
       letter-spacing: 1px;
-      line-height: 1.05;
       z-index: 1;
     }
 
-    .project-body { padding: 20px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
-    .project-body p { color: var(--muted); font-size: 0.89rem; }
+    .project-body { padding: 18px; display: flex; flex-direction: column; gap: 14px; flex: 1; justify-content: space-between; }
+    .project-body p { color: var(--muted); font-size: 0.88rem; }
     .project-actions { display: flex; gap: 10px; }
     .btn-sm {
       flex: 1;
@@ -683,141 +554,122 @@
       text-decoration: none;
       cursor: pointer;
       border: none;
-      transition: opacity 0.2s, transform 0.2s;
     }
-    .btn-sm:hover { transform: translateY(-2px); opacity: 0.92; }
     .btn-red { background: var(--red); color: #fff; }
     .btn-dark { background: rgba(255, 255, 255, 0.08); color: #fff; border: 1px solid var(--border); }
 
-    /* =========================================
-       7. MY SKILL UNIVERSE
-       ========================================= */
+    /* Skill Universe */
     .skill-universe {
       display: grid;
-      grid-template-columns: 240px 1fr;
-      gap: 24px;
+      grid-template-columns: 220px 1fr;
+      gap: 22px;
       align-items: start;
     }
     .skill-menu {
       display: flex;
       flex-direction: column;
-      gap: 8px;
+      gap: 6px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 16px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 10px;
     }
     .skill-cat-btn {
       text-align: left;
-      padding: 12px 14px;
-      border-radius: 10px;
+      padding: 11px 14px;
+      border-radius: 8px;
       border: none;
       background: transparent;
       color: var(--muted);
       font-weight: 600;
-      font-size: 0.9rem;
+      font-size: 0.88rem;
       cursor: pointer;
       transition: all 0.2s;
     }
     .skill-cat-btn:hover, .skill-cat-btn.active {
-      background: linear-gradient(90deg, rgba(229, 9, 20, 0.24), transparent);
+      background: rgba(229, 9, 20, 0.18);
       color: #fff;
       border-left: 3px solid var(--red);
     }
 
     .skill-card {
-      width: 240px;
+      width: 230px;
       border-radius: 14px;
-      padding: 20px;
+      padding: 18px;
       background: linear-gradient(155deg, #1b0b12 0%, #121521 100%);
-      border: 1px solid rgba(229, 9, 20, 0.28);
+      border: 1px solid rgba(229, 9, 20, 0.25);
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 12px;
-      transition: transform 0.25s, border-color 0.25s;
     }
-    .skill-card:hover { transform: translateY(-5px); border-color: var(--red); }
     .skill-icon {
-      width: 42px;
-      height: 42px;
-      border-radius: 10px;
+      width: 38px;
+      height: 38px;
+      border-radius: 8px;
       background: rgba(229, 9, 20, 0.16);
-      border: 1px solid rgba(229, 9, 20, 0.35);
       display: grid;
       place-items: center;
-      font-size: 1.25rem;
+      font-size: 1.15rem;
     }
-    .skill-bar { height: 6px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
-    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--pink)); border-radius: 99px; }
+    .skill-bar { height: 5px; border-radius: 99px; background: rgba(255, 255, 255, 0.1); overflow: hidden; }
+    .skill-fill { height: 100%; background: linear-gradient(90deg, var(--red), var(--pink)); }
 
-    /* =========================================
-       8. TOP MOMENTS (GOLDEN ACHIEVEMENTS) & CERTS
-       ========================================= */
+    /* Top Moments & Certs */
     .moment-card {
-      width: 280px;
-      border-radius: 16px;
-      padding: 22px;
-      background: linear-gradient(160deg, rgba(245, 185, 66, 0.1), #12141e 65%);
-      border: 1.5px solid rgba(245, 185, 66, 0.45);
+      width: 270px;
+      border-radius: 14px;
+      padding: 20px;
+      background: linear-gradient(160deg, rgba(245, 185, 66, 0.09), #12141e 65%);
+      border: 1px solid rgba(245, 185, 66, 0.4);
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      gap: 12px;
-      transition: transform 0.25s, box-shadow 0.25s;
+      gap: 10px;
     }
-    .moment-card:hover { transform: translateY(-5px); box-shadow: 0 18px 36px rgba(245, 185, 66, 0.15); }
-    .moment-org { color: var(--gold); font-size: 0.76rem; font-weight: 700; letter-spacing: 1px; text-transform: uppercase; }
-    .moment-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.55rem; letter-spacing: 0.8px; line-height: 1.1; }
-    .moment-card p { font-size: 0.86rem; color: var(--muted); }
+    .moment-org { color: var(--gold); font-size: 0.74rem; font-weight: 700; letter-spacing: 0.8px; text-transform: uppercase; }
+    .moment-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.45rem; letter-spacing: 0.8px; }
+    .moment-card p { font-size: 0.85rem; color: var(--muted); }
 
     .cert-card {
-      width: 270px;
+      width: 260px;
       border-radius: 14px;
       padding: 18px;
       background: var(--surface);
       border: 1px solid var(--border);
-      transition: border-color 0.2s, transform 0.2s;
     }
-    .cert-card:hover { border-color: var(--pink); transform: translateY(-4px); }
-    .cert-date { font-size: 0.75rem; color: var(--pink); font-weight: 700; margin-bottom: 4px; }
+    .cert-date { font-size: 0.74rem; color: var(--pink); font-weight: 700; margin-bottom: 4px; }
 
-    /* =========================================
-       9. RAJEEV'S TOP PICKS (NUMBERED 1-5)
-       ========================================= */
+    /* Top Picks */
     .top-picks-grid {
       display: grid;
       grid-template-columns: repeat(5, 1fr);
-      gap: 18px;
+      gap: 16px;
     }
-
     .pick-card {
       position: relative;
-      height: 290px;
-      border-radius: 16px;
-      padding: 20px;
+      height: 250px;
+      border-radius: 14px;
+      padding: 18px;
       overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: flex-end;
-      border: 1px solid rgba(255, 255, 255, 0.16);
-      transition: transform 0.28s ease, box-shadow 0.28s ease;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      transition: transform 0.25s ease;
     }
-    .pick-card:hover { transform: translateY(-8px) scale(1.03); box-shadow: 0 22px 44px rgba(0, 0, 0, 0.6); }
-
+    .pick-card:hover { transform: translateY(-6px); }
     .pick-num {
       position: absolute;
-      top: -16px;
+      top: -14px;
       right: 10px;
       font-family: 'Bebas Neue', sans-serif;
-      font-size: 8.5rem;
+      font-size: 7.5rem;
       line-height: 1;
-      color: rgba(255, 255, 255, 0.18);
-      -webkit-text-stroke: 2px rgba(255, 255, 255, 0.25);
+      color: rgba(255, 255, 255, 0.16);
       pointer-events: none;
     }
-    .pick-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.65rem; letter-spacing: 1px; z-index: 1; }
-    .pick-card p { font-size: 0.82rem; color: rgba(255, 255, 255, 0.88); z-index: 1; margin-top: 4px; }
+    .pick-card h3 { font-family: 'Bebas Neue', sans-serif; font-size: 1.5rem; z-index: 1; }
+    .pick-card p { font-size: 0.8rem; color: rgba(255, 255, 255, 0.86); z-index: 1; margin-top: 4px; }
 
     .g-orange { background: linear-gradient(155deg, #f97316, #7c2d12); }
     .g-red    { background: linear-gradient(155deg, #e50914, #450a0a); }
@@ -825,9 +677,7 @@
     .g-purple { background: linear-gradient(155deg, #9333ea, #2e1065); }
     .g-green  { background: linear-gradient(155deg, #10b981, #064e3b); }
 
-    /* =========================================
-       10. MODALS & FOOTER
-       ========================================= */
+    /* Modals & Footer */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -840,86 +690,63 @@
     }
     .modal-backdrop.open { display: grid; }
     .modal-box {
-      width: min(720px, 100%);
+      width: min(680px, 100%);
       max-height: 88vh;
       overflow-y: auto;
       background: #12141f;
       border: 1px solid rgba(255, 255, 255, 0.14);
-      border-radius: 18px;
+      border-radius: 16px;
       padding: 28px;
       position: relative;
-      animation: popIn 0.22s ease;
     }
-    @keyframes popIn { from { opacity: 0; transform: scale(0.95); } to { opacity: 1; transform: scale(1); } }
     .modal-close {
       position: absolute;
       top: 16px;
       right: 16px;
-      width: 36px;
-      height: 36px;
+      width: 34px;
+      height: 34px;
       border-radius: 50%;
       border: 1px solid var(--border);
       background: rgba(255, 255, 255, 0.08);
       color: #fff;
       cursor: pointer;
-      font-size: 1rem;
     }
-    .modal-list { list-style: none; display: grid; gap: 10px; margin: 16px 0; color: #cbd5e1; font-size: 0.93rem; }
-    .modal-list li { padding-left: 18px; position: relative; }
+    .modal-list { list-style: none; display: grid; gap: 10px; margin: 16px 0 0; color: #cbd5e1; font-size: 0.92rem; }
+    .modal-list li { padding-left: 16px; position: relative; }
     .modal-list li::before { content: "▸"; position: absolute; left: 0; color: var(--red); }
 
     footer {
-      margin-top: 40px;
+      margin-top: 30px;
       border-top: 1px solid var(--border);
       background: #05060a;
-      padding: 44px 0;
+      padding: 36px 0;
     }
     .footer-inner {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 24px;
+      gap: 20px;
     }
-    .footer-links { display: flex; flex-wrap: wrap; gap: 14px; }
-    .footer-links a, .footer-links button {
+    .footer-links { display: flex; flex-wrap: wrap; gap: 12px; }
+    .footer-links a {
       color: var(--muted);
       text-decoration: none;
-      font-size: 0.88rem;
+      font-size: 0.86rem;
       background: rgba(255, 255, 255, 0.05);
       border: 1px solid var(--border);
       padding: 8px 14px;
       border-radius: 8px;
-      cursor: pointer;
-      transition: color 0.2s, border-color 0.2s;
     }
-    .footer-links a:hover, .footer-links button:hover { color: #fff; border-color: var(--red); }
+    .footer-links a:hover { color: #fff; border-color: var(--red); }
 
-    .toast {
-      position: fixed;
-      bottom: 22px;
-      right: 22px;
-      z-index: 600;
-      padding: 12px 18px;
-      border-radius: 10px;
-      background: var(--red);
-      color: #fff;
-      font-weight: 600;
-      font-size: 0.88rem;
-      transform: translateY(100px);
-      opacity: 0;
-      transition: all 0.3s ease;
-    }
-    .toast.show { transform: translateY(0); opacity: 1; }
-
-    /* Responsive */
-    @media (max-width: 980px) {
+    @media (max-width: 960px) {
       .hero, .about-grid, .skill-universe { grid-template-columns: 1fr; }
       .hero-portrait-wrap { order: -1; }
       .top-picks-grid { grid-template-columns: repeat(2, 1fr); }
       .profiles-grid { grid-template-columns: repeat(2, minmax(130px, 160px)); }
     }
-    @media (max-width: 760px) {
+    @media (max-width: 720px) {
       .nav-links {
         position: fixed;
         top: 70px;
@@ -934,15 +761,15 @@
       .nav-links.open { display: flex; }
       .menu-toggle { display: grid; place-items: center; }
       .info-cards, .top-picks-grid { grid-template-columns: 1fr; }
-      .project-card { width: 300px; }
+      .project-card { width: 295px; }
     }
   </style>
 </head>
 <body>
 
-  <!-- 1. WHO'S WATCHING? PROFILE GATE -->
+  <!-- WHO'S WATCHING? PROFILE GATE -->
   <div class="profile-gate" id="profileGate">
-    <div class="gate-brand">RAJEEVFLIX</div>
+    <div class="gate-brand">RAJEEV</div>
     <h1 class="gate-title">Who's watching?</h1>
     <div class="profiles-grid">
       <button class="profile-tile" onclick="selectProfile('Rajeev', '#home')">
@@ -956,30 +783,29 @@
       <button class="profile-tile" onclick="selectProfile('Recruiter', '#moments')">
         <div class="avatar-box av-2">💼</div>
         <span class="profile-name">Recruiter</span>
-        <span class="profile-sub">Resume, Achievements & Skills</span>
+        <span class="profile-sub">Achievements &amp; Skills</span>
       </button>
 
       <button class="profile-tile" onclick="selectProfile('Developer', '#originals')">
         <div class="avatar-box av-3">⚡</div>
         <span class="profile-name">Developer</span>
-        <span class="profile-sub">VoxMind AI, Stack & GitHub</span>
+        <span class="profile-sub">VoxMind AI, Stack &amp; GitHub</span>
       </button>
 
       <button class="profile-tile" onclick="selectProfile('Creative', '#journey')">
         <div class="avatar-box av-4">🎙️</div>
         <span class="profile-name">Creative</span>
-        <span class="profile-sub">CSI Leadership & Journey</span>
+        <span class="profile-sub">CSI Leadership &amp; Journey</span>
       </button>
     </div>
   </div>
 
-  <!-- 2. NAVBAR -->
+  <!-- NAVBAR -->
   <header id="navbar">
     <div class="container nav">
       <a href="#home" class="brand">RAJEEV</a>
       <ul class="nav-links" id="navLinks">
-        <li><a href="#home" class="active">Home</a></li>
-        <li><a href="#explore">Explore</a></li>
+        <li><a href="#home">Home</a></li>
         <li><a href="#about">About</a></li>
         <li><a href="#originals">Originals</a></li>
         <li><a href="#skills">Skills</a></li>
@@ -988,7 +814,7 @@
         <li><a href="#top-picks">Top Picks</a></li>
       </ul>
       <div class="nav-right">
-        <button class="profile-chip" id="switchProfileBtn" title="Switch Viewing Profile">
+        <button class="profile-chip" id="switchProfileBtn" title="Switch Profile">
           <span class="profile-chip-dot"></span>
           <span id="activeProfileLabel">Rajeev</span> ▾
         </button>
@@ -998,142 +824,70 @@
   </header>
 
   <main class="container">
-    <!-- 3. HERO SECTION -->
+    <!-- HERO SECTION -->
     <section class="hero" id="home">
       <div>
-        <div class="series-tag"><span class="n-badge">R</span> SERIES • AI & VOICE SECURITY</div>
-        <h1 class="hero-title">RAJEEV</h1>
-        <div class="hero-subtitle">THE SERIES</div>
-
-        <div class="meta-badges">
-          <span class="meta-pill match">99% Match</span>
-          <span class="meta-pill">AI / ML</span>
-          <span class="meta-pill">2024–2028</span>
-          <span class="meta-pill">B.Tech CSE (AI & ML)</span>
-          <span class="meta-pill hd">4 Originals</span>
-          <span class="meta-pill">7 Simulations</span>
-        </div>
-
-        <div class="hero-headline">ASPIRING ML ENGINEER • AI & VOICE SECURITY • PYTHON</div>
+        <div class="series-tag"><span class="n-badge">R</span> AI &amp; VOICE SECURITY</div>
+        <h1 class="hero-title">RAJEEV REDDY KINKIRI</h1>
+        <div class="hero-headline">ASPIRING ML ENGINEER • AI &amp; VOICE SECURITY • PYTHON</div>
         <p class="hero-desc">
-          A third-year B.Tech Artificial Intelligence & Machine Learning student (CGPA 8.9) at K.S.R.M. College of Engineering,
-          building real-time deep learning & audio security pipelines with Python, TensorFlow/PyTorch, librosa, and Flask—while leading the CSI KSRMCE student chapter.
+          Third-year B.Tech Artificial Intelligence &amp; Machine Learning student (CGPA 8.9) at K.S.R.M. College of Engineering,
+          building real-time deep learning &amp; audio security pipelines with Python, TensorFlow/PyTorch, librosa, and Flask—while leading the CSI KSRMCE student chapter.
         </p>
 
+        <!-- Updated Hero Buttons: LinkedIn, GitHub, View Resume (No Play Intro) -->
         <div class="hero-btns">
-          <button class="btn-play" id="playIntroBtn">▶ Play Intro</button>
+          <a href="https://in.linkedin.com/in/rajeev2006" target="_blank" class="btn-primary-red">LinkedIn ↗</a>
+          <a href="https://github.com/RAJEEVKINKIRI" target="_blank" class="btn-glass">GitHub ↗</a>
           <button class="btn-glass" id="viewResumeBtn">📄 View Resume</button>
-          <a href="https://in.linkedin.com/in/rajeev2006" target="_blank" class="btn-glass">LinkedIn ↗</a>
         </div>
       </div>
 
-      <!-- Portrait with Cinematic Red Gradient & Shimmer Loader -->
+      <!-- Clean Portrait with Attractive Loading (NO overlays / NO SIH '26) -->
       <div class="hero-portrait-wrap">
         <div class="portrait-stage" id="portraitStage">
           <div class="portrait-inner">
             <div class="photo-loader" id="photoLoader">
               <div class="red-spinner"></div>
-              <small style="color:#cbd5e1; letter-spacing:1px;">LOADING FEATURE...</small>
             </div>
-
             <img id="heroPhoto" class="portrait-img" src="profile.jpg.jpeg" alt="Rajeev Reddy Kinkiri" />
-
-            <div class="photo-fallback" id="heroFallback">
+            <div class="photo-fallback" id="photoFallback">
               <div class="fallback-rr">RR</div>
               <strong>Rajeev Reddy Kinkiri</strong>
-              <small>Ensure <code>profile.jpg.jpeg</code> is in your GitHub repo.</small>
-            </div>
-
-            <div class="portrait-vignette"></div>
-            <div class="portrait-badge">
-              <div>
-                <strong>Rajeev Reddy Kinkiri</strong>
-                <span>CGPA 8.9 • Kadapa, India</span>
-              </div>
-              <span class="live-pill">SIH '26</span>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 4. CONTINUE EXPLORING -->
-    <section id="explore">
-      <div class="row-head">
-        <div>
-          <h2 class="row-title">CONTINUE <span>EXPLORING</span></h2>
-          <p class="row-sub">Pick up where you left off in Rajeev's engineering journey.</p>
-        </div>
-        <div class="carousel-controls">
-          <button class="arrow-btn" onclick="scrollRow('exploreRow', -300)">‹</button>
-          <button class="arrow-btn" onclick="scrollRow('exploreRow', 300)">›</button>
-        </div>
-      </div>
-
-      <div class="carousel" id="exploreRow">
-        <a href="#originals" class="explore-card g-red">
-          <span class="explore-num">01</span>
-          <span class="meta-pill" style="align-self:flex-start;">FEATURED</span>
-          <div>
-            <h3>My Projects</h3>
-            <p>VoxMind SIH26104, Marks Analyzer & Web Apps</p>
-          </div>
-        </a>
-        <a href="#about" class="explore-card g-blue">
-          <span class="explore-num">02</span>
-          <span class="meta-pill" style="align-self:flex-start;">BIOGRAPHY</span>
-          <div>
-            <h3>About Me</h3>
-            <p>B.Tech CSE (AI & ML) at KSRMCE, Kadapa</p>
-          </div>
-        </a>
-        <a href="#journey" class="explore-card g-purple">
-          <span class="explore-num">03</span>
-          <span class="meta-pill" style="align-self:flex-start;">LEADERSHIP</span>
-          <div>
-            <h3>My Journey</h3>
-            <p>CSI Chapter Rep & HACKSPRINT 6.0</p>
-          </div>
-        </a>
-        <a href="#top-picks" class="explore-card g-orange">
-          <span class="explore-num">04</span>
-          <span class="meta-pill" style="align-self:flex-start;">RANKED</span>
-          <div>
-            <h3>Top Picks</h3>
-            <p>Top 5 core technologies & career highlights</p>
-          </div>
-        </a>
-      </div>
-    </section>
-
-    <!-- 5. THE FULL STORY — ABOUT -->
+    <!-- THE FULL STORY — ABOUT -->
     <section id="about">
       <div class="row-head">
         <div>
           <h2 class="row-title">THE FULL <span>STORY</span></h2>
-          <p class="row-sub">Behind the scenes of the developer and student leader.</p>
+          <p class="row-sub">Background, education, and technical focus.</p>
         </div>
       </div>
 
       <div class="about-grid">
         <div class="about-photo-box">
           <img src="profile.jpg.jpeg" alt="Rajeev Reddy Kinkiri" onerror="this.style.display='none'" />
-          <div class="about-name-overlay">RAJEEV REDDY KINKIRI</div>
         </div>
 
         <div>
-          <p style="font-size: 1.05rem; color: #e2e8f0; margin-bottom: 10px;">
-            Third-year B.Tech (CSE – AI & ML) student building toward a Machine Learning Engineer role. Hands-on with Python, deep learning frameworks, and audio/signal processing through VoxMind, alongside leading campus hackathons and completing seven industry job simulations.
+          <h3 style="font-family:'Bebas Neue', sans-serif; font-size:1.9rem; letter-spacing:1px; margin-bottom:8px;">RAJEEV REDDY KINKIRI</h3>
+          <p style="font-size: 0.98rem; color: #cbd5e1; margin-bottom: 12px;">
+            Third-year B.Tech (CSE – AI &amp; ML) student building toward a Machine Learning Engineer role. Hands-on with Python, deep learning frameworks, and audio/signal processing through VoxMind, alongside leading campus hackathons and completing seven industry job simulations.
           </p>
 
           <div class="info-cards">
             <div class="info-mini">
               <small>Education</small>
-              <span>B.Tech CSE (AI & ML), KSRMCE (2024–2028) • CGPA 8.9</span>
+              <span>B.Tech CSE (AI &amp; ML), KSRMCE (2024–2028) • CGPA 8.9</span>
             </div>
             <div class="info-mini">
               <small>Specialization</small>
-              <span>Deep Learning, Audio Signal & Voice Security</span>
+              <span>Deep Learning, Audio Signal &amp; Voice Security</span>
             </div>
             <div class="info-mini">
               <small>Current Role</small>
@@ -1143,49 +897,43 @@
               <small>Location</small>
               <span>Kadapa, Andhra Pradesh, India</span>
             </div>
-            <div class="info-mini" style="grid-column: 1 / -1;">
-              <small>Core Interests</small>
-              <span>Voice-Cloning Detection, GenAI Analytics, Cloud & Cybersecurity (IAM), Hackathon Leadership</span>
-            </div>
           </div>
 
           <div class="tag-row">
             <span class="tag">Python</span>
             <span class="tag">TensorFlow / PyTorch</span>
-            <span class="tag">librosa & SciPy</span>
-            <span class="tag">MFCC & Spectrograms</span>
-            <span class="tag">Flask & React.js</span>
+            <span class="tag">librosa &amp; SciPy</span>
+            <span class="tag">MFCC &amp; Spectrograms</span>
+            <span class="tag">Flask &amp; React.js</span>
             <span class="tag">SQL (MySQL)</span>
-            <span class="tag">GitHub Actions</span>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 6. ORIGINALS — FEATURED PROJECTS -->
+    <!-- ORIGINALS — PROJECTS -->
     <section id="originals">
       <div class="row-head">
         <div>
-          <h2 class="row-title"><span>ORIGINALS</span> — FEATURED PROJECTS</h2>
-          <p class="row-sub">Click any card for the full technical breakdown.</p>
+          <h2 class="row-title"><span>ORIGINALS</span> — PROJECTS</h2>
+          <p class="row-sub">Click any project to read the full technical details.</p>
         </div>
         <div class="carousel-controls">
-          <button class="arrow-btn" onclick="scrollRow('originalsRow', -380)">‹</button>
-          <button class="arrow-btn" onclick="scrollRow('originalsRow', 380)">›</button>
+          <button class="arrow-btn" onclick="scrollRow('originalsRow', -360)">‹</button>
+          <button class="arrow-btn" onclick="scrollRow('originalsRow', 360)">›</button>
         </div>
       </div>
 
       <div class="carousel" id="originalsRow">
-        <!-- Project 1: VoxMind -->
         <div class="project-card">
           <div class="project-visual" style="background: linear-gradient(135deg, #e50914, #4c0519);">
             <span class="project-graphic">🛡️</span>
-            <span class="orig-tag"><span class="n-badge" style="width:16px;height:20px;font-size:0.9rem;">R</span> ORIGINAL • SIH 2026</span>
+            <span class="orig-tag">SIH 2026 • SIH26104</span>
             <h3>VOXMIND AI</h3>
           </div>
           <div class="project-body">
             <div>
-              <p>Real-time voice cloning detection pipeline (SIH26104, Team ID 19) using F0, MFCC, spectrograms, speaker embeddings & CNN/RNN/Transformer classification.</p>
+              <p>Real-time voice cloning detection pipeline (Team ID 19) using F0, MFCC, spectrograms, speaker embeddings &amp; CNN/RNN/Transformer classification.</p>
               <div class="tag-row" style="margin-top:10px;">
                 <span class="tag">Python</span><span class="tag">PyTorch</span><span class="tag">librosa</span><span class="tag">SciPy</span>
               </div>
@@ -1197,16 +945,15 @@
           </div>
         </div>
 
-        <!-- Project 2: Student Marks Analyzer -->
         <div class="project-card">
           <div class="project-visual" style="background: linear-gradient(135deg, #1e293b, #0f172a);">
             <span class="project-graphic">📊</span>
-            <span class="orig-tag">ACADEMIC SERIES</span>
+            <span class="orig-tag">ACADEMIC PROJECT</span>
             <h3>STUDENT MARKS ANALYZER</h3>
           </div>
           <div class="project-body">
             <div>
-              <p>Python analytics tool that cleans student academic records with Pandas and renders subject-wise performance charts via Matplotlib.</p>
+              <p>Python analytics tool that cleans student academic records with Pandas and renders performance charts via Matplotlib.</p>
               <div class="tag-row" style="margin-top:10px;">
                 <span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">Matplotlib</span>
               </div>
@@ -1218,7 +965,6 @@
           </div>
         </div>
 
-        <!-- Project 3: Sports Management Website -->
         <div class="project-card">
           <div class="project-visual" style="background: linear-gradient(135deg, #be123c, #1e1b4b);">
             <span class="project-graphic">🏆</span>
@@ -1239,18 +985,17 @@
           </div>
         </div>
 
-        <!-- Project 4: Personal Portfolio -->
         <div class="project-card">
           <div class="project-visual" style="background: linear-gradient(135deg, #312e81, #09090d);">
-            <span class="project-graphic">🎬</span>
-            <span class="orig-tag">LIVE ON GITHUB PAGES</span>
-            <h3>RAJEEVFLIX PORTFOLIO</h3>
+            <span class="project-graphic">💻</span>
+            <span class="orig-tag">GITHUB PAGES</span>
+            <h3>PERSONAL PORTFOLIO</h3>
           </div>
           <div class="project-body">
             <div>
-              <p>Interactive Netflix-inspired developer streaming portfolio deployed on GitHub Pages with custom profile modes and dynamic carousels.</p>
+              <p>Interactive developer portfolio deployed on GitHub Pages with custom profile modes and project previews.</p>
               <div class="tag-row" style="margin-top:10px;">
-                <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span><span class="tag">Pages</span>
+                <span class="tag">HTML5</span><span class="tag">CSS3</span><span class="tag">JavaScript</span>
               </div>
             </div>
             <div class="project-actions">
@@ -1262,89 +1007,73 @@
       </div>
     </section>
 
-    <!-- 7. MY SKILL UNIVERSE -->
+    <!-- MY SKILL UNIVERSE -->
     <section id="skills">
       <div class="row-head">
         <div>
           <h2 class="row-title">MY SKILL <span>UNIVERSE</span></h2>
-          <p class="row-sub">Select a category on the left to stream skills on the right.</p>
+          <p class="row-sub">Select a category to inspect technical skills.</p>
         </div>
       </div>
 
       <div class="skill-universe">
-        <div class="skill-menu" id="skillMenu">
-          <button class="skill-cat-btn active" data-cat="ml">ML & AI</button>
-          <button class="skill-cat-btn" data-cat="audio">Audio & Data</button>
+        <div class="skill-menu">
+          <button class="skill-cat-btn active" data-cat="ml">ML &amp; AI</button>
+          <button class="skill-cat-btn" data-cat="audio">Audio &amp; Data</button>
           <button class="skill-cat-btn" data-cat="lang">Languages</button>
-          <button class="skill-cat-btn" data-cat="web">Web & Cloud</button>
-          <button class="skill-cat-btn" data-cat="core">Core CS & Security</button>
+          <button class="skill-cat-btn" data-cat="web">Web &amp; Cloud</button>
+          <button class="skill-cat-btn" data-cat="core">Core CS &amp; Security</button>
         </div>
         <div class="carousel" id="skillCardsRow"></div>
       </div>
     </section>
 
-    <!-- 8. TOP MOMENTS — ACHIEVEMENTS & CERTIFICATIONS -->
+    <!-- TOP MOMENTS & CREDENTIALS -->
     <section id="moments">
       <div class="row-head">
         <div>
           <h2 class="row-title">TOP <span>MOMENTS</span></h2>
-          <p class="row-sub">National hackathons, leadership milestones, and symposium highlights.</p>
-        </div>
-        <div class="carousel-controls">
-          <button class="arrow-btn" onclick="scrollRow('momentsRow', -300)">‹</button>
-          <button class="arrow-btn" onclick="scrollRow('momentsRow', 300)">›</button>
+          <p class="row-sub">Hackathons, leadership milestones, and industry simulations.</p>
         </div>
       </div>
 
-      <div class="carousel" id="momentsRow">
+      <div class="carousel">
         <div class="moment-card">
-          <div>
-            <div class="moment-org">Smart India Hackathon 2026</div>
-            <h3>VOXMIND • TEAM ID 19</h3>
-          </div>
-          <p>Problem Statement SIH26104 (Blockchain & Cybersecurity): Built real-time AI voice-cloning detection architecture.</p>
+          <div class="moment-org">Smart India Hackathon 2026</div>
+          <h3>VOXMIND • TEAM ID 19</h3>
+          <p>Problem Statement SIH26104: Real-time AI voice-cloning detection in Blockchain &amp; Cybersecurity.</p>
         </div>
         <div class="moment-card">
-          <div>
-            <div class="moment-org">CSI KSRMCE Student Chapter</div>
-            <h3>CHAPTER REPRESENTATIVE</h3>
-          </div>
-          <p>Lead chapter operations, technical & sports event logistics, promotion, and branding at K.S.R.M. College of Engineering.</p>
+          <div class="moment-org">CSI KSRMCE Student Chapter</div>
+          <h3>CHAPTER REPRESENTATIVE</h3>
+          <p>Lead chapter operations, technical &amp; sports event logistics, promotion, and branding.</p>
         </div>
         <div class="moment-card">
-          <div>
-            <div class="moment-org">CSI & Dept. of CSE • Sep 2026</div>
-            <h3>HACKSPRINT 6.0 COORDINATOR</h3>
-          </div>
-          <p>Coordinated the flagship college hackathon, successfully managing 27 registered competing teams.</p>
+          <div class="moment-org">CSI &amp; Dept. of CSE • Sep 2026</div>
+          <h3>HACKSPRINT 6.0 COORDINATOR</h3>
+          <p>Coordinated the college hackathon, managing 27 registered competing teams.</p>
         </div>
         <div class="moment-card">
-          <div>
-            <div class="moment-org">Technical Workshop • Aug 2026</div>
-            <h3>RESOURCE PERSON</h3>
-          </div>
-          <p>Co-delivered hands-on "Code Your Identity" session for 2nd & 3rd year CSE and allied students.</p>
+          <div class="moment-org">Technical Workshop • Aug 2026</div>
+          <h3>RESOURCE PERSON</h3>
+          <p>Co-delivered hands-on "Code Your Identity" session for 2nd &amp; 3rd year CSE students.</p>
         </div>
         <div class="moment-card">
-          <div>
-            <div class="moment-org">Symposium & IIC • 2025–2026</div>
-            <h3>SAMSLESHANA & INNOKONNECT</h3>
-          </div>
-          <p>National-level paper presentation at AITS Kadapa (Feb 2026) & INNOKONNECT-2025 Innovation Challenge.</p>
+          <div class="moment-org">Symposium &amp; IIC • 2025–2026</div>
+          <h3>SAMSLESHANA &amp; INNOKONNECT</h3>
+          <p>National-level paper presentation at AITS Kadapa (Feb 2026) &amp; INNOKONNECT-2025 challenge.</p>
         </div>
       </div>
 
-      <div class="row-head" style="margin-top: 36px;">
-        <div>
-          <h3 class="row-title" style="font-size:1.65rem;">CERTIFIED • <span>7+ CREDENTIALS & SIMULATIONS</span></h3>
-        </div>
+      <div class="row-head" style="margin-top: 32px;">
+        <h3 class="row-title" style="font-size:1.55rem;">CERTIFIED • <span>INDUSTRY SIMULATIONS</span></h3>
       </div>
 
       <div class="carousel">
         <div class="cert-card">
           <div class="cert-date">WALMART GLOBAL TECH • AUG 2026</div>
           <h4>Advanced Software Engineering</h4>
-          <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">Advanced Data Structures, Software Architecture, Relational DB Design & Data Munging (Forage).</p>
+          <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">Advanced Data Structures, Software Architecture, Relational DB Design &amp; Data Munging (Forage).</p>
         </div>
         <div class="cert-card">
           <div class="cert-date">TATA (FORAGE) • JUL 2026</div>
@@ -1354,119 +1083,99 @@
         <div class="cert-card">
           <div class="cert-date">TATA (FORAGE) • JUL 2026</div>
           <h4>Cybersecurity Analyst (IAM)</h4>
-          <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">Identity & Access Management (IAM) strategy and enterprise security assessment.</p>
+          <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">Identity &amp; Access Management (IAM) strategy and security assessment.</p>
         </div>
         <div class="cert-card">
           <div class="cert-date">DATACOM (FORAGE) • AUG 2026</div>
-          <h4>Cloud, Cyber Ops & AI</h4>
+          <h4>Cloud, Cyber Ops &amp; AI</h4>
           <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">Introduction to Cloud, Cyber Security Operations, and Partnering with AI.</p>
         </div>
         <div class="cert-card">
           <div class="cert-date">DELOITTE (FORAGE) • AUG 2026</div>
           <h4>Cyber Job Simulation</h4>
-          <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">Hands-on cybersecurity incident investigation and analysis simulation.</p>
+          <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">Cybersecurity incident investigation and analysis simulation.</p>
         </div>
         <div class="cert-card">
           <div class="cert-date">BE10X • OCT 2026</div>
-          <h4>AI Tools & Claude Workshop</h4>
-          <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">AI for presentations, data analysis, coding, and debugging workflows.</p>
+          <h4>AI Tools &amp; Claude Workshop</h4>
+          <p style="color:var(--muted); font-size:0.84rem; margin-top:6px;">AI for presentations, data analysis, coding, and debugging.</p>
         </div>
       </div>
     </section>
 
-    <!-- LEADERSHIP JOURNEY ANCHOR -->
+    <!-- LEADERSHIP JOURNEY -->
     <section id="journey">
       <div class="row-head">
         <div>
-          <h2 class="row-title">LEADERSHIP <span>EPISODES</span></h2>
-          <p class="row-sub">Organizing hackathons, teaching workshops, and building campus tech culture.</p>
+          <h2 class="row-title">LEADERSHIP <span>JOURNEY</span></h2>
         </div>
       </div>
       <div class="about-grid" style="grid-template-columns: 1fr;">
         <ul class="modal-list" style="margin:0;">
-          <li><strong>CSI Chapter Representative (KSRMCE):</strong> Lead student chapter initiatives, technical & sports fests, logistics, promotion, and branding.</li>
-          <li><strong>HACKSPRINT 6.0 (Sep 2026):</strong> Student Coordinator for CSI & Dept. of CSE hackathon with 27 participating teams.</li>
-          <li><strong>Resource Person — “Code Your Identity” (Aug 2026):</strong> Taught hands-on development to 2nd & 3rd year CSE students; also conducted Canva & HTML workshops.</li>
-          <li><strong>CSI Competitions (2024–2025):</strong> Active participant in Design Storm, Code Relay Challenge, Letter Link Showdown & 60 Seconds Spotlight.</li>
+          <li><strong>CSI Chapter Representative (KSRMCE):</strong> Lead student chapter initiatives, technical &amp; sports fests, logistics, promotion, and branding.</li>
+          <li><strong>HACKSPRINT 6.0 (Sep 2026):</strong> Student Coordinator for CSI &amp; Dept. of CSE hackathon with 27 participating teams.</li>
+          <li><strong>Resource Person — “Code Your Identity” (Aug 2026):</strong> Taught hands-on development to 2nd &amp; 3rd year CSE students; also conducted Canva &amp; HTML workshops.</li>
+          <li><strong>CSI Competitions (2024–2025):</strong> Design Storm, Code Relay Challenge, Letter Link Showdown &amp; 60 Seconds Spotlight.</li>
         </ul>
       </div>
     </section>
 
-    <!-- 9. RAJEEV'S TOP PICKS (NUMBERED 1-5) -->
+    <!-- TOP PICKS -->
     <section id="top-picks">
       <div class="row-head">
         <div>
           <h2 class="row-title">RAJEEV'S <span>TOP PICKS</span></h2>
-          <p class="row-sub">Top 5 defining pillars in his portfolio right now.</p>
         </div>
       </div>
 
       <div class="top-picks-grid">
         <div class="pick-card g-orange">
           <span class="pick-num">1</span>
-          <h3>PYTHON & ML</h3>
+          <h3>PYTHON &amp; ML</h3>
           <p>Core stack for deep learning, Pandas analytics, and TensorFlow/PyTorch models.</p>
         </div>
         <div class="pick-card g-red">
           <span class="pick-num">2</span>
           <h3>VOXMIND AI</h3>
-          <p>Flagship SIH 2026 real-time voice cloning detection & audio security system.</p>
+          <p>Flagship SIH 2026 real-time voice cloning detection &amp; audio security system.</p>
         </div>
         <div class="pick-card g-blue">
           <span class="pick-num">3</span>
           <h3>CSI LEADERSHIP</h3>
-          <p>Representing KSRMCE CSI chapter & coordinating 27-team HACKSPRINT 6.0.</p>
+          <p>Representing KSRMCE CSI chapter &amp; coordinating 27-team HACKSPRINT 6.0.</p>
         </div>
         <div class="pick-card g-purple">
           <span class="pick-num">4</span>
-          <h3>AUDIO & CYBER</h3>
-          <p>MFCC, FFT, speaker embeddings paired with IAM & Deloitte/Tata cyber sims.</p>
+          <h3>AUDIO &amp; CYBER</h3>
+          <p>MFCC, FFT, speaker embeddings paired with IAM &amp; Deloitte/Tata cyber sims.</p>
         </div>
         <div class="pick-card g-green">
           <span class="pick-num">5</span>
-          <h3>WEB & CLOUD</h3>
+          <h3>WEB &amp; CLOUD</h3>
           <p>Flask APIs, React.js, Tailwind CSS, and live GitHub Pages deployments.</p>
         </div>
       </div>
     </section>
   </main>
 
-  <!-- 10. FOOTER -->
+  <!-- FOOTER (No Resume download option) -->
   <footer>
     <div class="container footer-inner">
       <div>
-        <div class="brand" style="font-size:1.6rem;">RAJEEV REDDY KINKIRI</div>
-        <p style="color:var(--muted); font-size:0.86rem;">Aspiring Machine Learning Engineer • AI & Voice Security • Kadapa, India</p>
-        <p style="color:#64748b; font-size:0.78rem; margin-top:6px;">© <span id="year"></span> Rajeev Reddy Kinkiri. All rights reserved.</p>
+        <div class="brand" style="font-size:1.5rem;">RAJEEV REDDY KINKIRI</div>
+        <p style="color:var(--muted); font-size:0.85rem;">Aspiring Machine Learning Engineer • Kadapa, India</p>
+        <p style="color:#64748b; font-size:0.78rem; margin-top:4px;">© <span id="year"></span> Rajeev Reddy Kinkiri</p>
       </div>
       <div class="footer-links">
         <a href="mailto:rajeevkinkiri@gmail.com">📧 rajeevkinkiri@gmail.com</a>
+        <a href="tel:+919573742599">📱 +91 95737 42599</a>
         <a href="https://in.linkedin.com/in/rajeev2006" target="_blank">🔗 LinkedIn</a>
         <a href="https://github.com/RAJEEVKINKIRI" target="_blank">💻 GitHub</a>
-        <button onclick="openResumeModal()">📄 Resume</button>
       </div>
     </div>
   </footer>
 
-  <!-- PLAY INTRO MODAL -->
-  <div class="modal-backdrop" id="introModal">
-    <div class="modal-box">
-      <button class="modal-close" onclick="closeModal('introModal')">✕</button>
-      <div class="series-tag"><span class="n-badge">R</span> TRAILER • NOW PLAYING</div>
-      <h2 class="row-title" style="margin-bottom:10px;">RAJEEV REDDY KINKIRI — <span>THE SERIES</span></h2>
-      <p style="color:var(--muted); font-size:0.95rem;">
-        Welcome to an interactive streaming portfolio. From building <strong>VoxMind</strong>—an AI voice-cloning detector for Smart India Hackathon 2026—to leading <strong>CSI KSRMCE</strong> and completing <strong>7 industry job simulations</strong>, every card on this page is a real episode of my B.Tech AI & ML journey.
-      </p>
-      <ul class="modal-list">
-        <li><strong>Academic Foundation:</strong> B.Tech CSE (AI & ML), KSRMCE (2024–2028), CGPA 8.9.</li>
-        <li><strong>Flagship Focus:</strong> Audio Signal Processing (MFCC, F0, FFT) + Deep Learning (CNN/RNN/Transformers).</li>
-        <li><strong>Contact:</strong> rajeevkinkiri@gmail.com | +91 95737 42599</li>
-      </ul>
-      <button class="btn-play" onclick="closeModal('introModal')">Start Exploring →</button>
-    </div>
-  </div>
-
-  <!-- RESUME MODAL -->
+  <!-- VIEW RESUME MODAL (Read-Only, NO Download / Print PDF Option) -->
   <div class="modal-backdrop" id="resumeModal">
     <div class="modal-box">
       <button class="modal-close" onclick="closeModal('resumeModal')">✕</button>
@@ -1475,17 +1184,13 @@
         rajeevkinkiri@gmail.com • +91 95737 42599 • in.linkedin.com/in/rajeev2006 • Kadapa, AP, India
       </p>
       <hr style="border:none; border-top:1px solid var(--border); margin-bottom:14px;">
-      <p style="font-size:0.9rem; color:#e2e8f0;"><strong>Education:</strong> B.Tech CSE (AI & ML), K.S.R.M. College of Engineering (2024–2028) — CGPA: 8.9 (1st Year)</p>
+      <p style="font-size:0.9rem; color:#e2e8f0;"><strong>Education:</strong> B.Tech CSE (AI &amp; ML), K.S.R.M. College of Engineering (2024–2028) — CGPA: 8.9 (1st Year)</p>
       <ul class="modal-list">
-        <li><strong>VoxMind (SIH 2026 • SIH26104):</strong> Real-time voice cloning detection using Python, TensorFlow/PyTorch, librosa, SciPy, MFCC, speaker embeddings & CNN/RNN/Transformers.</li>
-        <li><strong>Student Marks Analyzer & Web Projects:</strong> Python/Pandas/Matplotlib analytics; Sports Management site & GitHub Pages portfolio.</li>
+        <li><strong>VoxMind (SIH 2026 • SIH26104):</strong> Real-time voice cloning detection using Python, TensorFlow/PyTorch, librosa, SciPy, MFCC, speaker embeddings &amp; CNN/RNN/Transformers.</li>
+        <li><strong>Student Marks Analyzer &amp; Web Projects:</strong> Python/Pandas/Matplotlib analytics; Sports Management site &amp; GitHub Pages portfolio.</li>
         <li><strong>Leadership:</strong> CSI KSRMCE Chapter Representative; Student Coordinator, HACKSPRINT 6.0 (27 teams); Resource Person, "Code Your Identity" workshop.</li>
-        <li><strong>Simulations & Certs:</strong> Walmart Global Tech, Tata (GenAI Data Analytics & Cybersecurity IAM), Datacom, Deloitte, be10X AI Tools.</li>
+        <li><strong>Simulations &amp; Certs:</strong> Walmart Global Tech, Tata (GenAI Data Analytics &amp; Cybersecurity IAM), Datacom, Deloitte, be10X AI Tools.</li>
       </ul>
-      <div style="display:flex; gap:10px; flex-wrap:wrap;">
-        <button class="btn-play" onclick="window.print()">🖨️ Print / Save PDF</button>
-        <a href="mailto:rajeevkinkiri@gmail.com" class="btn-glass">📧 Contact Rajeev</a>
-      </div>
     </div>
   </div>
 
@@ -1500,19 +1205,17 @@
     </div>
   </div>
 
-  <div class="toast" id="toast"></div>
-
   <script>
     // 1. Photo Shimmer & Smooth Reveal
     const heroPhoto = document.getElementById("heroPhoto");
     const photoLoader = document.getElementById("photoLoader");
-    const heroFallback = document.getElementById("heroFallback");
+    const heroFallback = document.getElementById("photoFallback");
 
     function showHeroPhoto() {
       setTimeout(() => {
         photoLoader.classList.add("hidden");
         heroPhoto.classList.add("loaded");
-      }, 420);
+      }, 380);
     }
     function failHeroPhoto() {
       photoLoader.classList.add("hidden");
@@ -1527,12 +1230,12 @@
       heroPhoto.addEventListener("error", failHeroPhoto);
     }
 
-    // 3D Portrait Tilt
+    // Subtle 3D Portrait Tilt
     const stage = document.getElementById("portraitStage");
     stage.addEventListener("mousemove", (e) => {
       const r = stage.getBoundingClientRect();
-      const rx = (0.5 - (e.clientY - r.top) / r.height) * 14;
-      const ry = ((e.clientX - r.left) / r.width - 0.5) * 14;
+      const rx = (0.5 - (e.clientY - r.top) / r.height) * 10;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 10;
       stage.style.transform = `rotateX(${rx}deg) rotateY(${ry}deg)`;
     });
     stage.addEventListener("mouseleave", () => stage.style.transform = "rotateX(0) rotateY(0)");
@@ -1541,9 +1244,8 @@
     function selectProfile(name, targetId) {
       document.getElementById("activeProfileLabel").textContent = name;
       document.getElementById("profileGate").classList.add("hidden");
-      showToast(`Streaming as ${name}`);
       if (targetId && targetId !== "#home") {
-        setTimeout(() => document.querySelector(targetId).scrollIntoView({ behavior: "smooth" }), 450);
+        setTimeout(() => document.querySelector(targetId).scrollIntoView({ behavior: "smooth" }), 420);
       }
     }
     document.getElementById("switchProfileBtn").addEventListener("click", () => {
@@ -1569,38 +1271,36 @@
       {
         meta: "SMART INDIA HACKATHON 2026 • SIH26104 • TEAM ID 19",
         title: "VOXMIND — VOICE CLONING DETECTION",
-        tags: ["Python", "TensorFlow / PyTorch", "librosa", "SciPy", "Blockchain & Cybersecurity"],
+        tags: ["Python", "TensorFlow / PyTorch", "librosa", "SciPy"],
         bullets: [
           "Designed an end-to-end ML pipeline classifying speech as authentic or cloned: audio preprocessing, feature extraction (F0, MFCC, spectrograms, speech rate, pauses), speaker embeddings, CNN/RNN/Transformer classification, and confidence score.",
-          "Grounded in voice-uniqueness research on layered cues; planned deployment as a cloud-hosted Web API for banks, enterprises, and government voice-authentication workflows.",
+          "Planned deployment as a cloud-hosted Web API for banks, enterprises, and government voice-authentication workflows.",
           "Defined mitigation strategies for accent variation, microphone quality, and adversarial attacks."
         ]
       },
       {
-        meta: "ACADEMIC PROJECT • PYTHON DATA ANALYTICS",
+        meta: "ACADEMIC PROJECT",
         title: "STUDENT MARKS ANALYZER",
         tags: ["Python", "Pandas", "Matplotlib"],
         bullets: [
           "Built a Python tool that cleans and processes student mark sheets using Pandas.",
-          "Generated clear Matplotlib data visualizations highlighting score distributions, averages, and trends."
+          "Generated clear Matplotlib data visualizations highlighting score distributions and trends."
         ]
       },
       {
-        meta: "WEB PROJECT • RESPONSIVE APPLICATION",
+        meta: "WEB PROJECT",
         title: "SPORTS MANAGEMENT WEBSITE",
         tags: ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
         bullets: [
-          "Built a responsive web app for student sports registrations and showcasing past college tournaments.",
-          "Designed clean mobile-friendly layouts for effortless campus event discovery."
+          "Built a responsive web app for student sports registrations and showcasing past college tournaments."
         ]
       },
       {
-        meta: "WEB PROJECT • LIVE PORTFOLIO",
-        title: "RAJEEVFLIX PORTFOLIO (GITHUB PAGES)",
+        meta: "LIVE PORTFOLIO",
+        title: "PERSONAL PORTFOLIO (GITHUB PAGES)",
         tags: ["HTML5", "CSS3", "JavaScript", "GitHub Pages"],
         bullets: [
-          "Designed an interactive Netflix-inspired personal streaming portfolio deployed on GitHub Pages.",
-          "Features profile modes, horizontal carousels, skill universe dashboard, and animated portrait reveal."
+          "Designed and deployed an interactive personal portfolio on GitHub Pages."
         ]
       }
     ];
@@ -1614,7 +1314,7 @@
       document.getElementById("projectModal").classList.add("open");
     }
 
-    // 6. Skill Universe Dashboard
+    // 6. Skill Universe
     const skillData = {
       ml: [
         { icon: "🧠", name: "TensorFlow & PyTorch", level: 88, desc: "Deep learning architectures for classification & audio pipelines." },
@@ -1655,11 +1355,11 @@
         <div class="skill-card">
           <div>
             <div class="skill-icon">${s.icon}</div>
-            <h4 style="margin-top:12px; font-size:1.05rem;">${s.name}</h4>
-            <p style="color:var(--muted); font-size:0.82rem; margin-top:6px;">${s.desc}</p>
+            <h4 style="margin-top:10px; font-size:1rem;">${s.name}</h4>
+            <p style="color:var(--muted); font-size:0.8rem; margin-top:5px;">${s.desc}</p>
           </div>
           <div>
-            <div style="display:flex; justify-content:space-between; font-size:0.74rem; color:#cbd5e1; margin-bottom:5px;">
+            <div style="display:flex; justify-content:space-between; font-size:0.72rem; color:#cbd5e1; margin-bottom:4px;">
               <span>Proficiency</span><span>${s.level}%</span>
             </div>
             <div class="skill-bar"><div class="skill-fill" style="width:${s.level}%"></div></div>
@@ -1677,21 +1377,14 @@
       });
     });
 
-    // 7. Modals & Toast
-    document.getElementById("playIntroBtn").addEventListener("click", () => document.getElementById("introModal").classList.add("open"));
-    document.getElementById("viewResumeBtn").addEventListener("click", openResumeModal);
-    function openResumeModal() { document.getElementById("resumeModal").classList.add("open"); }
+    // 7. Modals
+    document.getElementById("viewResumeBtn").addEventListener("click", () => {
+      document.getElementById("resumeModal").classList.add("open");
+    });
     function closeModal(id) { document.getElementById(id).classList.remove("open"); }
     document.querySelectorAll(".modal-backdrop").forEach(m => {
       m.addEventListener("click", (e) => { if (e.target === m) m.classList.remove("open"); });
     });
-
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.textContent = msg;
-      t.classList.add("show");
-      setTimeout(() => t.classList.remove("show"), 2400);
-    }
 
     document.getElementById("year").textContent = new Date().getFullYear();
   </script>
