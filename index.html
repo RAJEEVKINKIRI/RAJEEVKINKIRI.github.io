@@ -38,89 +38,6 @@
     .container { width: min(1180px, 92%); margin: 0 auto; }
 
     /* =========================================
-       WHO'S WATCHING? PROFILE GATE
-       ========================================= */
-    .profile-gate {
-      position: fixed;
-      inset: 0;
-      z-index: 500;
-      background: radial-gradient(circle at top, #1b0a12 0%, #07080d 65%);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      padding: 28px;
-      transition: opacity 0.5s ease, transform 0.5s ease, visibility 0.5s ease;
-    }
-    .profile-gate.hidden {
-      opacity: 0;
-      transform: scale(1.04);
-      visibility: hidden;
-      pointer-events: none;
-    }
-
-    .gate-brand {
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.2rem;
-      letter-spacing: 3px;
-      color: var(--red);
-      margin-bottom: 10px;
-    }
-    .gate-title {
-      font-size: clamp(1.7rem, 4vw, 2.6rem);
-      font-weight: 600;
-      margin-bottom: 34px;
-      text-align: center;
-    }
-
-    .profiles-grid {
-      display: grid;
-      grid-template-columns: repeat(4, minmax(135px, 175px));
-      gap: 22px;
-      justify-content: center;
-    }
-
-    .profile-tile {
-      background: transparent;
-      border: none;
-      color: var(--muted);
-      cursor: pointer;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 10px;
-      transition: transform 0.25s ease, color 0.25s ease;
-    }
-    .profile-tile:hover { transform: translateY(-6px) scale(1.04); color: #fff; }
-
-    .avatar-box {
-      width: 128px;
-      height: 128px;
-      border-radius: 14px;
-      overflow: hidden;
-      border: 3px solid transparent;
-      display: grid;
-      place-items: center;
-      font-family: 'Bebas Neue', sans-serif;
-      font-size: 2.6rem;
-      color: #fff;
-      transition: border-color 0.25s ease, box-shadow 0.25s ease;
-    }
-    .profile-tile:hover .avatar-box {
-      border-color: #fff;
-      box-shadow: 0 16px 36px rgba(229, 9, 20, 0.35);
-    }
-    .avatar-box img { width: 100%; height: 100%; object-fit: cover; }
-
-    .av-1 { background: linear-gradient(135deg, #e50914, #831010); }
-    .av-2 { background: linear-gradient(135deg, #2563eb, #06b6d4); }
-    .av-3 { background: linear-gradient(135deg, #7c3aed, #ff2e63); }
-    .av-4 { background: linear-gradient(135deg, #f59e0b, #e50914); }
-
-    .profile-name { font-size: 1rem; font-weight: 600; }
-    .profile-sub { font-size: 0.76rem; color: #7e859c; line-height: 1.3; text-align: center; }
-
-    /* =========================================
        NAVBAR
        ========================================= */
     header {
@@ -170,22 +87,6 @@
     .nav-links a:hover { color: #fff; }
 
     .nav-right { display: flex; align-items: center; gap: 10px; }
-
-    .profile-chip {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      padding: 6px 12px;
-      border-radius: 8px;
-      background: rgba(255, 255, 255, 0.08);
-      border: 1px solid var(--border);
-      color: #fff;
-      font-size: 0.8rem;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    .profile-chip:hover { border-color: var(--red); }
-    .profile-chip-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--red); }
 
     .menu-toggle {
       display: none;
@@ -744,7 +645,6 @@
       .hero, .about-grid, .skill-universe { grid-template-columns: 1fr; }
       .hero-portrait-wrap { order: -1; }
       .top-picks-grid { grid-template-columns: repeat(2, 1fr); }
-      .profiles-grid { grid-template-columns: repeat(2, minmax(130px, 160px)); }
     }
     @media (max-width: 720px) {
       .nav-links {
@@ -767,39 +667,6 @@
 </head>
 <body>
 
-  <!-- WHO'S WATCHING? PROFILE GATE -->
-  <div class="profile-gate" id="profileGate">
-    <div class="gate-brand">RAJEEV</div>
-    <h1 class="gate-title">Who's watching?</h1>
-    <div class="profiles-grid">
-      <button class="profile-tile" onclick="selectProfile('Rajeev', '#home')">
-        <div class="avatar-box av-1">
-          <img src="profile.jpg.jpeg" alt="Rajeev" onerror="this.style.display='none'; this.parentElement.textContent='R';" />
-        </div>
-        <span class="profile-name">Rajeev</span>
-        <span class="profile-sub">Main Profile • Full Portfolio</span>
-      </button>
-
-      <button class="profile-tile" onclick="selectProfile('Top moments', '#moments')">
-        <div class="avatar-box av-2">💼</div>
-        <span class="profile-name">Top moments</span>
-        <span class="profile-sub">Achievements &amp; Skills</span>
-      </button>
-
-      <button class="profile-tile" onclick="selectProfile('Developer', '#originals')">
-        <div class="avatar-box av-3">⚡</div>
-        <span class="profile-name">Developer</span>
-        <span class="profile-sub">VoxMind AI, Stack &amp; GitHub</span>
-      </button>
-
-      <button class="profile-tile" onclick="selectProfile('Creative', '#journey')">
-        <div class="avatar-box av-4">🎙️</div>
-        <span class="profile-name">Creative</span>
-        <span class="profile-sub">CSI Leadership &amp; Journey</span>
-      </button>
-    </div>
-  </div>
-
   <!-- NAVBAR -->
   <header id="navbar">
     <div class="container nav">
@@ -814,10 +681,6 @@
         <li><a href="#top-picks">Top Picks</a></li>
       </ul>
       <div class="nav-right">
-        <button class="profile-chip" id="switchProfileBtn" title="Switch Profile">
-          <span class="profile-chip-dot"></span>
-          <span id="activeProfileLabel">Rajeev</span> ▾
-        </button>
         <button class="menu-toggle" id="menuToggle" aria-label="Menu">☰</button>
       </div>
     </div>
@@ -1240,19 +1103,7 @@
     });
     stage.addEventListener("mouseleave", () => stage.style.transform = "rotateX(0) rotateY(0)");
 
-    // 2. Profile Selection Gate
-    function selectProfile(name, targetId) {
-      document.getElementById("activeProfileLabel").textContent = name;
-      document.getElementById("profileGate").classList.add("hidden");
-      if (targetId && targetId !== "#home") {
-        setTimeout(() => document.querySelector(targetId).scrollIntoView({ behavior: "smooth" }), 420);
-      }
-    }
-    document.getElementById("switchProfileBtn").addEventListener("click", () => {
-      document.getElementById("profileGate").classList.remove("hidden");
-    });
-
-    // 3. Navbar Scroll & Mobile Menu
+    // 2. Navbar Scroll & Mobile Menu
     window.addEventListener("scroll", () => {
       document.getElementById("navbar").classList.toggle("scrolled", window.scrollY > 30);
     });
@@ -1261,12 +1112,12 @@
     menuToggle.addEventListener("click", () => navLinks.classList.toggle("open"));
     navLinks.querySelectorAll("a").forEach(a => a.addEventListener("click", () => navLinks.classList.remove("open")));
 
-    // 4. Carousel Scroll Helper
+    // 3. Carousel Scroll Helper
     function scrollRow(id, amount) {
       document.getElementById(id).scrollBy({ left: amount, behavior: "smooth" });
     }
 
-    // 5. Projects Modal Data
+    // 4. Projects Modal Data
     const projectDetails = [
       {
         meta: "SMART INDIA HACKATHON 2026 • SIH26104 • TEAM ID 19",
@@ -1314,7 +1165,7 @@
       document.getElementById("projectModal").classList.add("open");
     }
 
-    // 6. Skill Universe
+    // 5. Skill Universe
     const skillData = {
       ml: [
         { icon: "🧠", name: "TensorFlow & PyTorch", level: 88, desc: "Deep learning architectures for classification & audio pipelines." },
@@ -1377,7 +1228,7 @@
       });
     });
 
-    // 7. Modals
+    // 6. Modals
     document.getElementById("viewResumeBtn").addEventListener("click", () => {
       document.getElementById("resumeModal").classList.add("open");
     });
